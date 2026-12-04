@@ -195,9 +195,24 @@ function showQuote() {
   } catch {
     // The next draw can still use the in-memory history.
   }
+  return card.id;
 }
 
-showQuote();
+const initialQuestion = showQuote();
+const tagNumber = new URLSearchParams(location.search).get("t");
+const historyEndpoint = "";
+
+if (historyEndpoint && /^[0-9]{1,6}$/.test(tagNumber ?? "")) {
+  fetch(historyEndpoint, {
+    method: "POST",
+    mode: "no-cors",
+    credentials: "omit",
+    keepalive: true,
+    body: new URLSearchParams({tag: tagNumber, question: String(initialQuestion)})
+  }).catch(() => {
+    // The oracle remains usable if the history endpoint is unreachable.
+  });
+}
 next.hidden = false;
 next.addEventListener('click', showQuote);
 
