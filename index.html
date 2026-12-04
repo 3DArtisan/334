@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19152a">
+<title>Între noi</title>
+<style>
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #19152a; color: #fff6eb; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 1.3rem;
+background: radial-gradient(ellipse at 90% 8%, #552c4f, transparent 56%), #19152a; }
+main { width: min(100%, 38rem); }
+h1 { margin: 0 0 1.1rem; color: #ffcbaa; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; }
+article { padding: clamp(1.5rem, 6vw, 3rem); background: #282136; border: 1px solid #6c4a66; border-radius: 2rem; }
+.mark { color: #ffb98d; font: 5rem/0.8 Georgia, serif; }
+blockquote { margin: .6rem 0 1.8rem; font: clamp(1.7rem, 6vw, 2.8rem)/1.22 Georgia, serif; }
+button { min-height: 48px; padding: .65rem 1.15rem; background: #ffcbaa; color: #241a2d; border: 0; border-radius: 2rem; font: inherit; font-weight: 650; cursor: pointer; }
+button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Între noi</h1>
+<article>
+<div class="mark" aria-hidden="true">“</div>
+<blockquote id="quote" aria-live="polite"></blockquote>
+<button type="button" id="next" hidden>Alt citat</button>
+<noscript>Activează JavaScript ca să vezi citatele.</noscript>
+</article>
+</main>
+<script>
+const quotes = [
+  'Uneori, un «hai cu noi» schimbă toată ziua cuiva.',
+  'O prietenie poate începe cu un loc păstrat la masă.',
+  'Când întrebi «ce mai faci?», lasă timp și pentru răspuns.',
+  'Un mesaj scurt poate spune ceva mare: m-am gândit la tine.',
+  'Într-un grup bun poți să taci fără să dispari.',
+  'Un plan simplu, făcut împreună, bate zece planuri amânate.',
+  'Cel mai bun loc într-o conversație e lângă cineva care te ascultă.',
+  'Unele prietenii cresc din aceleași drumuri făcute împreună.',
+  'Poți începe o conversație și cu «nu știu prea multe despre asta».',
+  'La o masă bună încape mereu încă o poveste.',
+  'E frumos când cineva își amintește un detaliu pe care l-ai spus în treacăt.',
+  'O invitație bună vine și cu libertatea de a spune «altă dată».',
+  'Dacă o glumă îi lasă pe unii pe dinafară, mai e loc pentru o glumă mai bună.',
+  'Uneori, cel mai bun răspuns e «vrei să-mi mai povestești?».',
+  'Poți face loc cuiva și schimbând subiectul către ceva la care poate participa.',
+  'Cei mai buni vecini încep adesea cu un salut repetat.',
+  'Între două persoane care râd de același lucru, drumul se face mai scurt.',
+  'Spune-i omului ce ai apreciat la el cât încă sunteți la aceeași masă.'
+];
+
+const key = 'intre-noi:last-quote';
+const quote = document.querySelector('#quote');
+const next = document.querySelector('#next');
+
+function showQuote() {
+  let previous = quote.textContent;
+  try {
+    if (!previous) previous = localStorage.getItem(key);
+  } catch {
+    // The button still works in browsers that block storage.
+  }
+  const choices = quotes.filter(text => text !== previous);
+  const selected = choices[Math.floor(Math.random() * choices.length)];
+  quote.textContent = selected;
+  try {
+    localStorage.setItem(key, selected);
+  } catch {
+    // Keep the current quote in the page for the next selection.
+  }
+}
+
+showQuote();
+next.hidden = false;
+next.addEventListener('click', showQuote);
+
+let wasHidden = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    wasHidden = true;
+  } else if (wasHidden) {
+    wasHidden = false;
+    showQuote();
+  }
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted && (wasHidden || document.hidden)) {
+    if (!document.hidden) {
+      wasHidden = false;
+      showQuote();
+    }
+  }
+});
+</script>
+</body>
+</html>
