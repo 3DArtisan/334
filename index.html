@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#19152a">
-<title>Hacks of Life · Dulciuri și patiserie</title>
+<title>Hacks of Life · Oracolul dulciurilor</title>
 <style>
 :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #19152a; color: #fff6eb; }
 * { box-sizing: border-box; }
@@ -22,107 +22,161 @@ button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 </head>
 <body>
 <main>
-<h1>Hacks of Life · Dulciuri și patiserie</h1>
+<h1>Hacks of Life · Oracolul dulciurilor</h1>
 <article>
 <blockquote id="quote" aria-live="polite"></blockquote>
 <p id="credit" hidden><a id="source"></a></p>
-<button type="button" id="next" hidden>Altă idee</button>
-<noscript>Activează JavaScript ca să vezi ideile.</noscript>
+<button type="button" id="next" hidden>Altă întrebare</button>
+<noscript>Activează JavaScript ca să vezi întrebările.</noscript>
 </article>
 </main>
 <script>
 const cards = [
   {
     "id": 1,
-    "text": "Un praf de sare în aluatul cu cacao pune ciocolata în evidență."
+    "text": "Ce-ar fi să trimiți tu primul mesaj, cât fursecurile sunt încă la cuptor?"
   },
   {
     "id": 2,
-    "text": "Cântărește făina. O cană îndesată poate schimba toată tava de fursecuri."
+    "text": "Dacă ai coace un singur fursec de probă, ce idee ai testa azi la scară mică?"
   },
   {
     "id": 3,
-    "text": "Fursecurile se întind prea mult? Încearcă să răcești aluatul înainte de coacere."
+    "text": "Ce prieten ai invita la ultima felie, chiar dacă asta înseamnă s-o tai în două?"
   },
   {
     "id": 4,
-    "text": "Pentru o tartă fragedă, începe cu unt rece și lucrează aluatul cât mai puțin."
+    "text": "Dacă un blat lăsat la răcit se unge mai ușor cu cremă, ce conversație ar câștiga dintr-o pauză de zece minute?"
   },
   {
     "id": 5,
-    "text": "Lasă blatul să se răcească înainte să-l îmbraci în cremă."
+    "text": "Ce mic dezastru ai putea servi în pahare, cum faci cu un blat care s-a rupt?"
   },
   {
     "id": 6,
-    "text": "Pentru felii curate de cheesecake, folosește un cuțit cald și șterge-l după fiecare tăietură."
+    "text": "Dacă poți cântări făina în loc s-o ghicești, ce lucru ai putea întreba direct azi?"
   },
   {
     "id": 7,
-    "text": "Când bați frișcă, răcește bolul și telurile împreună cu smântâna."
+    "text": "Cui i-ai lăsa un fursec pe birou și ce i-ai scrie pe bilețel?"
   },
   {
     "id": 8,
-    "text": "Rade doar partea colorată a cojii de lămâie. Stratul alb poate aduce amăreală."
+    "text": "Dacă două arome merg bine împreună abia după ce le guști, pe cine ai invita să faceți echipă?"
   },
   {
     "id": 9,
-    "text": "Coace mai întâi un fursec de probă. Îți spune cât se întinde aluatul înainte să umpli tava."
+    "text": "Ce veste bună merită sărbătorită azi cu o gogoașă?"
   },
   {
     "id": 10,
-    "text": "Lasă o margine de hârtie de copt peste tavă. O poți folosi ca să ridici brownie-ul răcit."
+    "text": "Dacă pui nucile la rumenit înainte de a le adăuga în aluat, ce detaliu mic ar face și planul tău mai bun?"
   },
   {
     "id": 11,
-    "text": "Congelează câteva porții de aluat de fursecuri. Data viitoare poți coace doar câte ai poftă."
+    "text": "Ce-ai face cu o oră liberă, dacă singura ta obligație ar fi să te bucuri de ea și de un ecler?"
   },
   {
     "id": 12,
-    "text": "Pentru un blat aerat, încorporează făina cu o spatulă dacă rețeta pornește de la ouă spumate."
+    "text": "Ce promisiune mică ai putea ține până se răcesc brioșele?"
   },
   {
     "id": 13,
-    "text": "Prăjește ușor nucile înainte să le pui în aluat. Lasă-le să se răcească întâi."
+    "text": "Dacă aluatul fraged cere mâini ușoare, unde ai putea să o lași mai moale azi?"
   },
   {
     "id": 14,
-    "text": "Pentru brioșe de mărime apropiată, împarte aluatul cu o cupă de înghețată."
+    "text": "Când tai cheesecake-ul cu un cuțit cald și șters, ce task ți-ar prinde bine să-l pregătești la fel de simplu?"
   },
   {
     "id": 15,
-    "text": "Frământă coaja rasă de portocală între degete cu zahărul din rețetă, ca să-i eliberezi aroma."
+    "text": "Ce rețetă ai cere cuiva din familie înainte să uiți cât de mult îți place ce face?"
   },
   {
     "id": 16,
-    "text": "Pornește cronometrul cu câteva minute înainte de timpul din rețetă. Cuptorul tău poate coace mai repede."
+    "text": "Dacă ai putea pune la congelator o porție de aluat pentru o zi grea, ce alt gest i-ai pregăti versiunii tale de mâine?"
   },
   {
     "id": 17,
-    "text": "Un strat subțire de cremă fixează firimiturile. Răcește tortul înainte de stratul final."
+    "text": "Ce desert ai boteza după cea mai bună întâmplare de săptămâna asta?"
   },
   {
     "id": 18,
-    "text": "Descoperirea unui fel de mâncare nou aduce omenirii mai multă fericire decât descoperirea unei stele noi.",
-    "author": "Jean Anthelme Brillat-Savarin · traducere din Fiziologia gustului, aforismul IX",
-    "source": "https://www.gutenberg.org/cache/epub/5434/pg5434.html"
+    "text": "Ce gust ai încerca o dată, doar ca să ai propria părere despre el?"
+  },
+  {
+    "id": 19,
+    "text": "Dacă o coajă de portocală poate parfuma tot zahărul, ce detaliu ți-a schimbat în bine ziua?"
+  },
+  {
+    "id": 20,
+    "text": "Ce ai face azi dacă ai fi la fel de curios ca atunci când desfaci o cutie de prăjituri?"
+  },
+  {
+    "id": 21,
+    "text": "Ce-ai pune în mailul ăla dificil dacă ai avea voie să scrii doar cât încape pe un biscuit?"
+  },
+  {
+    "id": 22,
+    "text": "Dacă ai tăia tortul în felii cât să ajungă tuturor, cui i-ai face loc la masă?"
+  },
+  {
+    "id": 23,
+    "text": "Când cuptorul tău coace mai repede decât spune rețeta, ce alt sfat merită adaptat la ritmul tău?"
+  },
+  {
+    "id": 24,
+    "text": "Dacă ar trebui să alegi o singură glazură pentru săptămâna asta, ce bucurie ai pune deasupra?"
+  },
+  {
+    "id": 25,
+    "text": "Ce plan ar deveni mai ușor dacă l-ai împărți în porții cât o brioșă?"
+  },
+  {
+    "id": 26,
+    "text": "Dacă ți s-au lipit fursecurile între ele, e momentul să le separi sau ai inventat un mega-fursec?"
+  },
+  {
+    "id": 27,
+    "text": "Ce lucru bun ai aflat de la cineva cu gusturi complet diferite de ale tale?"
+  },
+  {
+    "id": 28,
+    "text": "Dacă ai mai avea loc în cutie pentru un singur macaron, pe care l-ai alege doar pentru tine?"
+  },
+  {
+    "id": 29,
+    "text": "Ce ai face pentru un prieten care a avut o zi amară, înainte să-i propui vreo soluție?"
+  },
+  {
+    "id": 30,
+    "text": "Dacă prăjitura iese cam strâmbă, cui i-ai trimite poza și ai povesti și partea amuzantă?"
+  },
+  {
+    "id": 31,
+    "text": "Ce întrebare ai pune cuiva nou în timp ce vă așteptați clătitele?"
+  },
+  {
+    "id": 32,
+    "text": "Dacă fiecare ar aduce la masă desertul preferat, ce ar afla ceilalți despre tine?"
   }
 ];
 
-const key = 'hacks-of-life:patiserie:v1';
+const key = 'hacks-of-life:oracol:v1';
 const quote = document.querySelector('#quote');
 const credit = document.querySelector('#credit');
 const source = document.querySelector('#source');
 const next = document.querySelector('#next');
 
 let seen = [];
-try {
-  const saved = JSON.parse(localStorage.getItem(key));
-  if (Array.isArray(saved)) seen = saved;
-} catch {
-  // Keep the draw history in memory if browser storage is unavailable.
-}
 
 function showQuote() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(saved)) seen = saved;
+  } catch {
+    // Keep the draw history in memory if browser storage is unavailable.
+  }
   let choices = cards.filter(card => !seen.includes(card.id));
   if (!choices.length) {
     const previous = seen.at(-1);
