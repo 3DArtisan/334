@@ -37,6 +37,7 @@ h1,h2,p,blockquote { margin:0 }
 .verse { text-align:center; width:100%; max-width:32rem; margin-inline:auto; text-shadow:0 2px 9px #02171088 }
 .verse h1 { font:italic clamp(1.45rem,6.6vw,1.9rem)/1.2 var(--serif); color:var(--gold) }
 .verse h1::before,.verse h1::after { content:'✦'; font:normal .55em Georgia,serif; margin:0 .77em; vertical-align:16%; color:#ffb75a }
+html[lang=de] #words,html[lang=de] #note {hyphens:auto;overflow-wrap:anywhere}
 #words { margin-top:clamp(18px,3.55svh,32px); font:normal clamp(1.85rem,8.65vw,2.52rem)/1.14 var(--serif); text-wrap:balance; letter-spacing:-.018em }
 #words.medium { font-size:clamp(1.65rem,6.75vw,2.15rem) }
 #words.long { font-size:clamp(1.39rem,5.95vw,1.95rem); line-height:1.2 }
@@ -83,6 +84,7 @@ h1,h2,p,blockquote { margin:0 }
   #reference {font-size:.92rem}
 }
 #library:not([hidden]) ~ .woodland::after {background:linear-gradient(160deg,#02150edb,#041e17cc)}
+#languages {flex:0 1 10rem}
 #library .logo {width:94px;margin-bottom:32px}
 #library { width:min(100%,75rem); margin:auto; padding:clamp(24px,5vw,70px) clamp(18px,4vw,48px) 70px }
 #library h1 { font:normal clamp(2.1rem,5.3vw,4.1rem)/1.1 var(--serif); margin:18px 0; color:inherit; letter-spacing:-.03em; text-wrap:balance }
@@ -128,6 +130,7 @@ input::placeholder { color:#bcd2c7 }
 <h1>A hundred Christmas thoughts</h1>
 <p>Explore all 100 messages from the little Christmas tree. Each quotation or excerpt is followed by a story or reflection about the world of timber. Select the author to read the source.</p>
 <div class="search">
+<select id="languages" aria-label="RO / EN / DE"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option></select>
 <input id="search" type="search" placeholder="Search by author or word" aria-label="Search by author or word">
 <select id="theme" aria-label="Filter by theme"><option value="">All themes</option></select>
 <output id="results" aria-live="polite"></output>
@@ -140,7 +143,7 @@ input::placeholder { color:#bcd2c7 }
      https://hs.at/_assets/1229430d876e2ef775c8b757c2f4879d/Images/hs-logo-white.svg -->
 <div class="woodland" aria-hidden="true"><img src="assets/forest.webp" width="2000" height="1124" fetchpriority="high" alt=""></div>
 <script>
-const cards = [
+const originals = [
   {"id":1,"quote":"Little strokes fell great oaks.","author":"Benjamin Franklin","work":"The Way to Wealth · 1758","url":"https://www.gutenberg.org/cache/epub/43855/pg43855-images.html","message":"This little tree was made one layer at a time. At HS Timber, that’s how trust grows too, one promise kept at a time."},
   {"id":2,"quote":"But let us begin.","author":"John F. Kennedy","work":"Inaugural Address · 1961","url":"https://www.archives.gov/milestone-documents/president-john-f-kennedys-inaugural-address","message":"Somewhere, a house is still a pencil line on paper. At HS Timber, we get to help turn that line into a beam."},
   {"id":3,"quote":"Honesty is always the best policy.","author":"George Washington","work":"Farewell Address · 1796","url":"https://avalon.law.yale.edu/18th_century/washing.asp","message":"The finest compliment a timber supplier can hear may be the simplest. “It arrived exactly as promised.”"},
@@ -242,11 +245,150 @@ const cards = [
   {"id":99,"quote":"I am glad to learn in order that I may teach.","author":"Seneca","work":"Moral Letters to Lucilius · Letter 6","url":"https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_6","message":"If a child asks how this tiny tree can talk, pull up a chair. You might be spending Christmas with a future HS Timber engineer."},
   {"id":100,"quote":"Build to-day, then, strong and sure.","author":"Henry Wadsworth Longfellow","work":"The Builders","url":"https://www.hwlongfellow.org/poems_poem.php?pid=118","message":"May the beams above you be strong, the table before you full and the people around it dear to you. Merry Christmas!"}
 ];
-const themes = ["Small beginnings","Around the world","The craft of building","Ideas in the mill","Keeping our word","A town and its mill","The people beside us","A forest for tomorrow","A new way to work","Christmas at home"];
+const englishThemes = ["Small beginnings","Around the world","The craft of building","Ideas in the mill","Keeping our word","A town and its mill","The people beside us","A forest for tomorrow","A new way to work","Christmas at home"];
 
+const translations = [
+  ["Cu lovituri mici se doboară stejari mari.","Brăduțul acesta a prins formă strat cu strat. La HS Timber, așa crește și încrederea, cu fiecare promisiune ținută.","Kleine Hiebe fällen große Eichen.","Dieser kleine Baum entstand Schicht für Schicht. So wächst bei HS Timber auch Vertrauen, mit jedem gehaltenen Versprechen."],
+  ["Să începem, așadar.","Undeva, o casă e încă o linie de creion pe hârtie. La HS Timber, o ajutăm să devină o grindă.","Doch fangen wir an.","Irgendwo ist ein Haus noch ein Bleistiftstrich auf Papier. Bei HS Timber helfen wir mit, dass daraus ein Balken wird."],
+  ["Cinstea e întotdeauna cea mai bună politică.","Cel mai frumos compliment pentru un furnizor de lemn poate fi și cel mai simplu. „A sosit exact cum ați promis.”","Ehrlichkeit ist immer die beste Politik.","Das schönste Kompliment für einen Holzlieferanten ist vielleicht das einfachste. „Alles kam genau wie versprochen an.“"],
+  ["Copacul pe care abia îl cuprinzi cu brațele a crescut dintr-un lăstar firav.","Ține brăduțul în palmă. Câți ani îi trebuie unui brad adevărat ca să nu-l mai poți cuprinde în brațe?","Der Baum, den beide Arme kaum umfassen, wuchs aus einem winzigen Spross.","Halte das Bäumchen in der Hand. Wie viele Jahre braucht eine echte Tanne, bis deine Arme nicht mehr um sie reichen?"],
+  ["Bucură-te că ai crescut!","Un semn de creion pe tocul ușii poate spune povestea unui an întreg. Tu ce ai însemna acolo de Crăciun?","Freu dich über dein Wachstum!","Ein Bleistiftstrich am Türrahmen kann von einem ganzen Jahr erzählen. Was würdest du dieses Weihnachten dort festhalten?"],
+  ["Începutul e partea cea mai importantă a oricărei lucrări.","Înainte de prima tăietură, cea mai bună întrebare pentru un client nou e „Ce v-ați dori să construiți?”","Der Anfang ist der wichtigste Teil jedes Werkes.","Die beste Frage an einen neuen Kunden kommt vor dem ersten Schnitt. „Was möchten Sie bauen?“"],
+  ["Dintr-un început atât de simplu s-au ivit și se ivesc nenumărate forme de o frumusețe uimitoare.","O sămânță de brad încape pe vârful degetului. Din lemnul lui se pot face și o vioară, și căpriorii sălii de concert.","Aus einem so einfachen Anfang entwickelten und entwickeln sich unendlich viele wunderschöne, wundervolle Formen.","Ein Tannensamen passt auf eine Fingerspitze. Aus dem Holz kann einmal eine Geige werden oder der Dachstuhl eines Konzertsaals."],
+  ["Ce bine voi face astăzi?","Poate îl suni pe colegul care te-a învățat să citești fibra lemnului. Spune-i că încă o faci așa cum ți-a arătat.","Was werde ich heute Gutes tun?","Ruf doch den Kollegen an, der dir die Maserung zu lesen beibrachte. Erzähl ihm, dass du es heute noch genauso machst."],
+  ["Plantele se formează prin îngrijire, omul prin educație.","Prima dată când ucenicul vede un nod înaintea maistrului, doi oameni pleacă acasă zâmbind.","Pflanzen formt man durch Pflege, Menschen durch Erziehung.","Entdeckt ein Lehrling zum ersten Mal einen Ast im Brett vor dem Meister, gehen zwei Menschen lächelnd nach Hause."],
+  ["Nimic măreț nu s-a înfăptuit vreodată fără entuziasm.","Cineva s-a gândit că un brăduț de birou ar trebui să aibă o sută de lucruri de spus. Și iată-te ascultându-l.","Nichts Großes wurde je ohne Begeisterung vollbracht.","Jemand fand, ein Weihnachtsbaum für den Schreibtisch sollte hundert Dinge zu erzählen haben. Und da bist du und hörst ihm zu."],
+  ["Pace, comerț și prietenie sinceră cu toate națiunile.","O grindă din Rădăuți poate ajunge într-o casă din Japonia. Prima care străbate această distanță e o promisiune.","Frieden, Handel und aufrichtige Freundschaft mit allen Völkern.","Ein Balken aus Rădăuți kann Teil eines Hauses in Japan werden. Als Erstes legt ein Versprechen diesen Weg zurück."],
+  ["Nu e o bucurie să-ți vină prieteni de departe?","Îți doresc ca vocea pe care o recunoști din sute de telefoane despre livrări să te întâmpine într-o zi chiar în prag.","Ist es nicht eine Freude, wenn Freunde von fern kommen?","Möge dich die Stimme, die du aus hundert Gesprächen über Holzlieferungen kennst, bald an der Haustür begrüßen."],
+  ["Europa nu se va construi dintr-odată.","O fabrică din România, un birou din Austria și un coleg finlandez studiază același desen. Uneori Europa încape la o masă.","Europa lässt sich nicht mit einem Schlage herstellen.","Ein Werk in Rumänien, ein Büro in Österreich und ein finnischer Kollege über derselben Zeichnung. Manchmal passt Europa an einen Tisch."],
+  ["Sunt o parte din tot ce am întâlnit.","Întreabă un negustor de lemn de unde știe meserie. Îți va înșira, probabil, mai întâi oameni și apoi țări.","Ich bin ein Teil von allem, was mir begegnet ist.","Frag einen Holzhändler, wo er sein Handwerk gelernt hat. Wahrscheinlich nennt er zuerst Menschen und dann Länder."],
+  ["Să nu ne temem însă niciodată să negociem.","Constructorul cere lemnul mai devreme. Fabrica are nevoie de timp pentru uscare. Poate că o discuție bună pune deja jumătate din comandă pe drum.","Doch fürchten wir uns nie davor, zu verhandeln.","Der Bauherr braucht das Holz früher, das Werk braucht Zeit zum Trocknen. Ein gutes Gespräch bringt vielleicht schon die halbe Lieferung auf den Weg."],
+  ["Nu apare pe nicio hartă. Locurile adevărate nu apar niciodată.","Harta îți arată unde sunt fabricile. Colegii de acolo îți spun unde găsești cea mai bună cafea înainte de schimbul de dimineață.","Es steht auf keiner Karte. Die wahren Orte stehen nie darauf.","Die Karte zeigt unsere Werke. Wer dort arbeitet, weiß auch, wo es vor der Frühschicht den besten Kaffee gibt."],
+  ["Să dăm uitării vechii prieteni și să nu ne mai gândim la ei?","Îți amintești cine a făcut prima comandă, cât de mică era ea? Un telefon de Crăciun poate deschide încă un an bun împreună.","Sollen wir alte Freunde vergessen und nie mehr an sie denken?","Weißt du noch, wer die erste kleine Bestellung aufgab? Ein überraschender Weihnachtsanruf könnte ein weiteres gutes Jahr einläuten."],
+  ["Cultivă pacea și buna înțelegere cu toți.","Câteva cuvinte de mulțumire în limba clientului pot ajunge mai departe decât lemnul.","Pflege Frieden und Eintracht mit allen.","Ein paar Worte des Dankes in der Sprache des Kunden können weiter reisen als das Holz."],
+  ["Înconjoară-te de oameni care te fac mai bun.","De la cei mai buni clienți ne rămâne mai mult decât o comandă. O întrebare exigentă poate învăța o fabrică întreagă ceva nou.","Umgib dich mit Menschen, die dich besser machen.","Die besten Kunden hinterlassen mehr als einen Auftrag. Aus ihren anspruchsvollen Fragen kann ein ganzes Werk lernen."],
+  ["O jumătate a lumii nu poate înțelege bucuriile celeilalte.","Un brad sub zăpadă în Finlanda și o seară caldă de decembrie în Argentina fac parte din același Crăciun la HS Timber.","Die eine Hälfte der Welt versteht die Freuden der anderen nicht.","Eine verschneite Tanne in Finnland und ein warmer Dezemberabend in Argentinien gehören bei HS Timber zum selben Weihnachtsfest."],
+  ["Noi modelăm clădirile, apoi clădirile ne modelează pe noi.","Arhitectul desenează o bancă lungă din lemn la fereastră. Ani mai târziu, acolo se înghesuie toată familia pentru o fotografie.","Wir formen unsere Gebäude, danach formen sie uns.","Ein Architekt zeichnet eine lange Holzbank ans Fenster. Jahre später rückt dort die ganze Familie fürs Foto zusammen."],
+  ["Nu păstra acasă nimic despre care să nu știi că e util sau să nu crezi că e frumos.","Un scaun din lemn bine făcut poate fi amândouă. De Crăciun, cel mai util e scaunul în plus.","Habt nichts im Haus, von dem ihr nicht wisst, dass es nützlich ist, oder glaubt, dass es schön ist.","Ein guter Holzstuhl kann beides sein. Zu Weihnachten ist der nützlichste Stuhl der zusätzliche."],
+  ["Construind bine, oamenii devin constructori buni.","Fiecare tăietură dreaptă de azi a ucenicului pregătește o fereastră care se va închide perfect ani la rând.","Durch gutes Bauen wird man ein guter Baumeister.","Mit jedem geraden Schnitt übt der Lehrling für ein Fenster, das jahrelang einwandfrei schließen wird."],
+  ["Când construim, să ne gândim că zidim pentru totdeauna.","Un copil privește azi grinda din tavan. Poate că într-o zi îi va arăta nepotului același nod din lemn.","Wenn wir bauen, lasst uns denken, wir bauten für die Ewigkeit.","Ein Kind schaut heute zum Deckenbalken hinauf. Vielleicht zeigt es eines Tages dem Enkel dasselbe Astloch."],
+  ["Munca e iubire făcută vizibilă.","Cineva a șlefuit și partea de dedesubt a mesei. Treci cu degetele pe sub margine și vei simți.","Arbeit ist sichtbar gewordene Liebe.","Jemand hat auch die Unterseite des Tisches geschliffen. Fahr mit den Fingern unter der Kante entlang und du spürst es."],
+  ["Lumea întreagă e o scenă.","Orice scenă are nevoie de scânduri. În cinstea celor a căror muncă susține spectacolul chiar și după stingerea luminilor!","Die ganze Welt ist eine Bühne.","Eine Bühne braucht Bretter. Auf alle, deren Arbeit das ganze Schauspiel trägt, lange nachdem die Lichter erloschen sind!"],
+  ["Aud America cântând, îi aud cântecele felurite.","Atelierul are propriul colind. Șuierul rindelei, o bătaie de ciocan și cineva care fredonează puțin fals.","Ich höre Amerika singen, höre seine vielfältigen Lieder.","Die Werkstatt hat ihre eigene Weihnachtsmusik. Ein Hobel gleitet, ein Hammer klopft und jemand summt ein wenig schief."],
+  ["Inima are rațiunile ei, pe care rațiunea nu le cunoaște.","Poți măsura masa din bucătărie în milimetri. Cum măsori ce înseamnă ea pentru cei care se adună acolo în fiecare decembrie?","Das Herz hat seine Gründe, die der Verstand nicht kennt.","Den Küchentisch kannst du in Millimetern messen. Wie misst du, was er der Familie bedeutet, die jeden Dezember dort zusammenkommt?"],
+  ["Experiența nu greșește niciodată.","Desenul arată cum ar trebui să se îmbine piesele. Micul clic pe care îl auzi când se așază la loc îți spune cum se potrivesc de fapt.","Die Erfahrung irrt nie.","Die Zeichnung zeigt, wie die Teile passen sollen. Das leise Klicken beim Zusammenfügen verrät, wie gut sie wirklich passen."],
+  ["Ziua de azi face cât două zile de mâine.","O oră petrecută azi făcând un șablon bun poate ușura tot ianuarie munca unui atelier întreg.","Ein Heute ist zwei Morgen wert.","Eine Stunde für eine gute Schablone kann der ganzen Werkstatt die Arbeit im Januar erleichtern."],
+  ["Ai curajul să te folosești de propria minte.","Când ecranul spune una și fibra lemnului alta, omul cel mai de preț din fabrică poate fi cel care cere să mai verificăm o dată.","Habe Mut, dich deines eigenen Verstandes zu bedienen.","Wenn Bildschirm und Maserung sich widersprechen, ist der wertvollste Mensch im Werk vielleicht derjenige, der noch einmal nachfragt."],
+  ["Mașina analitică țese modele algebrice așa cum războiul Jacquard țese flori și frunze.","Imaginează-ți bucuria Adei într-o fabrică modernă, văzând cum un calculator descoperă desenul scândurilor într-un buștean.","Die analytische Maschine webt algebraische Muster wie der Jacquardwebstuhl Blumen und Blätter.","Wie Ada wohl staunen würde, wenn sie im Sägewerk sähe, wie ein Computer im Stamm ein Muster aus Brettern findet!"],
+  ["Eșecul e doar ocazia de a o lua de la capăt cu mai multă minte.","Păstrează pe raft primul prototip strâmb. Când următorul se va potrivi, vei avea ce-i povesti inginerului nou.","Ein Fehlschlag ist nur die Gelegenheit, klüger von vorn anzufangen.","Lass den ersten schiefen Prototyp im Regal. Wenn der nächste passt, hast du dem neuen Ingenieur etwas zu erzählen."],
+  ["Cel mai frumos lucru pe care îl putem trăi este misterul.","Cum a știut brăduțul ce cuvinte să-ți ofere? Cineva a ascuns puțină inginerie în magia Crăciunului.","Das Schönste, was wir erleben können, ist das Geheimnisvolle.","Woher wusste der kleine Baum, welche Worte er dir schenken sollte? Im Weihnachtszauber steckt ein bisschen Ingenieurskunst."],
+  ["Omul înțelept își măsoară convingerea după dovezi.","Doi colegi au idei diferite pentru a obține mai multe scânduri dintr-un buștean. Ce-ar fi să le încercăm pe amândouă?","Ein kluger Mensch richtet seine Überzeugung nach den Belegen.","Zwei Kollegen haben verschiedene Ideen, wie man mehr Bretter aus einem Stamm gewinnt. Probieren wir doch beide aus."],
+  ["Ne păstrează uimirea vie, arătându-ne lucrurile familiare într-o lumină nouă.","Privește capătul unei scânduri ca și cum ai vedea lemn pentru prima oară. Ții în mână un calendar crescut în ploaie.","Sie hält unser Staunen wach, indem sie Vertrautes ungewohnt erscheinen lässt.","Sieh dir das Hirnholz eines Brettes mit neuen Augen an. Du hältst einen Kalender in Händen, der im Regen gewachsen ist."],
+  ["Adevăratul creator este nevoia, mama invenției noastre.","Cineva avea nevoie de un panou ușor pentru o rulotă. O întrebare despre greutate i-a dat lemnului o nouă cale de a vedea lumea.","Die wahre Schöpferin ist die Not, die Mutter unserer Erfindung.","Jemand brauchte eine leichte Platte für einen Wohnwagen. Eine Gewichtsfrage eröffnete dem Holz eine neue Art, die Welt zu sehen."],
+  ["Cenușii sunt toate teoriile și verde doar copacul de aur al vieții.","Orice idee pentru o fabrică mai bună merită o zi în hală. S-ar putea întoarce plină de rumeguș și de două ori mai bună.","Grau, teurer Freund, ist alle Theorie, und grün des Lebens goldner Baum.","Jede Idee für ein besseres Werk verdient einen Tag in der Halle. Vielleicht kommt sie voller Sägespäne und doppelt so gut zurück."],
+  ["Începe cu începutul.","Înainte să întrebi cât de repede merge un utilaj, întreabă operatorul ce parte din zi și-ar dori să fie mai ușoară.","Fang am Anfang an.","Bevor du fragst, wie schnell die Maschine läuft, frag den Bediener, welchen Teil seines Tages er gern einfacher hätte."],
+  ["Meritul îi revine celui care se află cu adevărat în arenă.","În cinstea colegului care s-a oferit la prima probă și a rămas să noteze ce puteam învăța cu toții!","Die Anerkennung gebührt dem Menschen, der tatsächlich in der Arena steht.","Auf den Kollegen, der sich für den ersten Versuch meldete und danach festhielt, was wir alle daraus lernen konnten."],
+  ["Faptele bune întrec vorbele frumoase.","Mostra de lemn și întreaga livrare ar trebui să spună aceeași poveste. E o promisiune pe care o poți atinge.","Gut getan ist besser als gut gesagt.","Musterbrett und ganze Lieferung sollten dieselbe Geschichte erzählen. Ein Versprechen, das man mit den Händen spüren kann."],
+  ["Făcând lucruri drepte, devenim drepți.","O eroare de câțiva euro pe factură e în favoarea noastră. Să o corectăm înainte să ne întrebe cineva înseamnă o zi de muncă bine încheiată.","Durch gerechtes Handeln werden wir gerecht.","Ein Rechnungsfehler bringt uns ein paar Euro mehr. Wer ihn ungefragt berichtigt, hat heute gute Arbeit geleistet."],
+  ["Mai presus de toate, fii sincer cu tine însuți.","Ți-ai semna cu mândrie numele pe pachetul de cherestea care pleacă diseară? Iată o ultimă verificare foarte bună.","Dies über alles – sei dir selber treu.","Würdest du das Holzpaket, das heute Abend hinausgeht, stolz mit deinem Namen zeichnen? Eine ziemlich gute Endkontrolle."],
+  ["O diferență de opinii nu înseamnă neapărat o diferență de principii.","Doi colegi nu se înțeleg asupra unui lot de lemn. Amândoi vor să vadă clientul zâmbind la despachetare. De aici putem începe.","Nicht jede Meinungsverschiedenheit ist ein Unterschied in den Grundsätzen.","Zwei Kollegen beurteilen eine Holzlieferung verschieden. Beide wünschen sich ein Lächeln beim Auspacken. Dort können sie ansetzen."],
+  ["Nu știu și nici nu cred că știu.","„Verific la fabrică și vă sun înapoi.” Uneori e cel mai liniștitor răspuns pe care îl primește un client într-o zi.","Ich weiß es nicht und glaube auch nicht, es zu wissen.","„Ich frage im Werk nach und rufe Sie zurück.“ Manchmal ist das die beruhigendste Antwort des Tages."],
+  ["Du neapărat la îndeplinire ce ai hotărât.","Dacă ai promis vești vineri, sună vineri. Chiar și când încă aștepți răspunsul.","Führe zuverlässig aus, was du dir vorgenommen hast.","Hast du für Freitag eine Rückmeldung zugesagt, ruf am Freitag an. Auch wenn die Antwort noch unterwegs ist."],
+  ["Dacă nu e adevărat, nu spune.","Un client care întreabă de unde vine lemnul merită un răspuns pe care îl poate verifica până la origine.","Ist es nicht wahr, so sag es nicht.","Wer fragt, woher das Holz kommt, verdient eine Antwort, die sich bis zum Ursprung zurückverfolgen lässt."],
+  ["Serviciul adus celuilalt e mai presus de profit.","Uneori, cel mai bun sfat al unui vânzător de cherestea e „Pentru ce construiți dumneavoastră ajunge și cantitatea mai mică.”","Der Dienst am Kunden geht vor Gewinn.","Manchmal lautet der beste Rat im Holzhandel „Für Ihr Vorhaben reicht auch die kleinere Menge.“"],
+  ["Timpul pierdut nu se mai întoarce.","Un telefon dat din vreme despre un camion întârziat poate scuti o echipă întreagă de o dimineață de așteptare în frig.","Verlorene Zeit findet man nie wieder.","Ein früher Anruf wegen eines verspäteten Lkw kann einem ganzen Team einen Vormittag in der Kälte ersparen."],
+  ["Poartă-te cu bună-credință și dreptate față de toate națiunile.","O comandă merită aceeași grijă fie că trece oceanul, fie că trece doar drumul din fața fabricii.","Wahrt Treu und Glauben und übt Gerechtigkeit gegenüber allen Nationen.","Ein Auftrag verdient dieselbe Sorgfalt, ob er über den Ozean geht oder nur über die Straße vor dem Werk."],
+  ["Diviziunea muncii e limitată de întinderea pieței.","O comandă de peste ocean poate crea un loc de muncă pentru un specialist într-un orășel cu o fabrică de cherestea. Așa arată comerțul mondial văzut de acasă.","Die Arbeitsteilung wird durch die Größe des Marktes begrenzt.","Ein Auftrag aus Übersee kann in einer kleinen Sägewerksgemeinde eine Stelle für eine Fachkraft schaffen. So sieht Welthandel vor Ort aus."],
+  ["Munca este cea care dă lucrurilor valori diferite.","Urmărește lemnul la uscare, rindeluire și îmbinare. La fiecare pas, încă puțin din valoarea lui vine din priceperea cuiva.","Die Arbeit macht den Unterschied im Wert der Dinge aus.","Begleite das Holz beim Trocknen, Hobeln und Fügen. Mit jedem Schritt steckt mehr vom Können eines Menschen darin."],
+  ["Nu există altă bogăție decât viața.","Poți măsura ce aduce o fabrică orașului numărând tinerii care își pot clădi un viitor aproape de casă.","Es gibt keinen Reichtum außer dem Leben.","Was ein Werk der Stadt gibt, zeigt sich auch daran, wie viele junge Menschen sich in der Heimat eine Zukunft aufbauen können."],
+  ["E tot atâta demnitate în a lucra un ogor cât în a scrie o poezie.","De Crăciun ridicăm paharul deopotrivă pentru mâinile care stivuiesc scândurile și pentru cele care semnează contractul.","Einen Acker zu bestellen hat ebenso viel Würde wie ein Gedicht zu schreiben.","Zu Weihnachten stoßen wir auf die Hände an, die Bretter stapeln, und ebenso auf jene, die den Vertrag unterschreiben."],
+  ["Omenirea era treaba mea.","Pentru brutarul de lângă fabrică, un schimb în plus înseamnă încă o tavă de chifle calde. Așa se simte industria în diminețile orașului.","Die Menschheit war mein Geschäft.","Für den Bäcker neben dem Werk bedeutet eine zusätzliche Schicht ein weiteres Blech warmer Brötchen. So prägt Industrie den Morgen einer Stadt."],
+  ["Cel mai bine ajuți comunitatea punându-i la îndemână scările pe care pot urca cei ce năzuiesc mai sus.","O bursă poate fi prima treaptă. Imaginează-ți cum un elev din oraș revine peste ani să proiecteze noua linie de producție.","Am besten dient man der Gemeinschaft, indem man ihr Leitern bereitstellt, auf denen die Strebenden emporsteigen können.","Ein Stipendium kann die erste Sprosse sein. Vielleicht kehrt ein Schüler Jahre später zurück und entwirft die nächste Produktionslinie."],
+  ["Fericirea nu stă în simpla posesie a banilor. Ea stă în bucuria reușitei, în fiorul creației.","Un panou pleacă din Comănești. Un tâmplar face din el un birou. Un copil se așază să scrie prima scrisoare către Moș Crăciun.","Glück liegt nicht im bloßen Besitz von Geld. Es liegt in der Freude am Erfolg und im Reiz schöpferischer Arbeit.","Eine Platte verlässt Comănești. Ein Tischler baut daraus einen Schreibtisch. Ein Kind schreibt daran seinen ersten Weihnachtswunsch."],
+  ["Arta de a ne asocia trebuie să crească și să se desăvârșească.","Școala tehnică are elevi dornici să învețe. Fabrica are mentori cu experiență. Prima lor întâlnire poate schimba viitorul orașului.","Die Kunst, sich zusammenzuschließen, muss wachsen und sich vervollkommnen.","Die Fachschule hat wissbegierige Schüler, das Werk erfahrene Ausbilder. Ihr erstes Treffen kann die Zukunft einer Stadt verändern."],
+  ["Fiecare lucru e cel mai bun la locul lui.","La HS Timber, până și rumegușul are o destinație. Presat în peleți, poate încălzi o casă în decembrie.","Jedes Ding ist an seinem Platz am besten.","Bei HS Timber haben selbst Sägespäne ein Ziel. Zu Pellets gepresst, können sie im Dezember ein Zuhause wärmen."],
+  ["Ce nu folosește roiului nu folosește nici albinei.","Un an bun pentru fabrică e și mai dulce când transportatorul, atelierul de reparații și angajații lor pot spune același lucru.","Was dem Schwarm nicht nützt, nützt auch der Biene nicht.","Ein gutes Jahr fürs Werk ist noch schöner, wenn auch die Spedition, die Werkstatt und ihre Beschäftigten das sagen können."],
+  ["Niciunul dintre noi nu poate reuși de unul singur.","Nimeni de la HS Timber nu poate livra singur o grindă în Japonia. E nevoie de o pădure de oameni ca un singur lemn să ajungă la locul lui.","Keiner von uns kann allein erfolgreich sein.","Niemand bei HS Timber kann allein einen Balken nach Japan liefern. Es braucht einen ganzen Wald von Menschen, damit ein Stück Holz seinen Platz findet."],
+  ["Oamenii învață în timp ce îi învață pe alții.","Un ucenic întreabă de ce stivuim scândurile așa. La jumătatea explicației, maistrului îi vine o idee mai bună.","Beim Lehren lernen wir.","Ein Lehrling fragt, warum die Bretter so gestapelt werden. Mitten in der Erklärung fällt dem Meister eine bessere Lösung ein."],
+  ["Dacă am văzut mai departe, e fiindcă am stat pe umerii unor uriași.","Dacă recunoști lemnul bun la atingere, gândește-te de Crăciun la omul care ți-a pus prima scândură în mâini.","Wenn ich weiter gesehen habe, dann weil ich auf den Schultern von Riesen stand.","Erkennst du gutes Holz mit den Händen? Denk zu Weihnachten an den Menschen, der dir das erste Brett in die Hand gab."],
+  ["Suntem făcuți să lucrăm împreună, ca picioarele, mâinile și pleoapele.","Privește doi oameni trecând cu o scândură lungă printr-o ușă îngustă. O privire, o pauză, o răsucire. O conversație întreagă fără cuvinte.","Wir sind zur Zusammenarbeit geschaffen wie Füße, Hände und Augenlider.","Zwei Menschen tragen ein langes Brett durch eine schmale Tür. Ein Blick, eine Pause, eine Drehung. Ein ganzes Gespräch ohne Worte."],
+  ["Pentru ce trăim, dacă nu ca să ne facem viața mai ușoară unii altora?","O notă clară pentru schimbul următor e o mică bunătate față de cineva pe care poate nu-l întâlnești niciodată. Lasă-i una de folos.","Wozu leben wir, wenn nicht, um einander das Leben leichter zu machen?","Eine klare Notiz für die nächste Schicht ist eine kleine Freundlichkeit für jemanden, den du vielleicht nie triffst. Schreib etwas, das hilft."],
+  ["Să ne străduim să ducem la capăt lucrarea începută.","Ultimul pachet e gata. Cineva rămâne să-și ajute colegul cu actele, ca amândoi să ajungă acasă de Crăciun.","Lasst uns das begonnene Werk zu Ende führen.","Das letzte Paket ist fertig. Jemand hilft noch einem Kollegen mit den Papieren, damit beide rechtzeitig zu Weihnachten nach Hause kommen."],
+  ["Semnul cel mai limpede al înțelepciunii e voia bună statornică.","Fiecare fabrică are nevoie de cineva care face schimbul de dimineață să râdă înainte să fie gata cafeaua. Probabil îi știi numele.","Das deutlichste Zeichen der Weisheit ist beständige Heiterkeit.","Jedes Werk braucht jemanden, der die Frühschicht schon vor dem ersten Kaffee zum Lachen bringt. Du weißt sicher, wer das ist."],
+  ["Niciun lucru bun nu te bucură dacă n-ai prieteni cu care să-l împarți.","Când o idee dă roade într-o fabrică HS Timber, următoarea bucurie e să afli cum a îmbunătățit-o un coleg din altă țară.","Nichts Gutes macht Freude, wenn man es nicht mit Freunden teilen kann.","Funktioniert eine Idee in einem HS Timber Werk, freut man sich als Nächstes darüber, wie ein Kollege im Ausland sie noch verbessert hat."],
+  ["Uniți, putem înfăptui aproape orice împreună.","O grindă din lemn lamelat încleiat e un simbol frumos de Crăciun pentru echipa noastră. De aproape, distingi fiecare strat.","Vereint gibt es wenig, was wir nicht gemeinsam erreichen können.","Ein Brettschichtholzträger ist ein schönes Weihnachtssymbol für unser Team. Wer genau hinsieht, erkennt jede einzelne Lamelle."],
+  ["Nu criticul e cel care contează.","Trei cuvinte pot schimba o după-amiază grea în fabrică. „Lasă-mă să ajut.”","Es ist nicht der Kritiker, der zählt.","Drei Worte können einen schweren Nachmittag im Werk verändern. „Ich helfe dir.“"],
+  ["Când plantăm copaci, semănăm pace și speranță.","Imaginează-ți că te întorci peste ani pe un deal și stai la umbra unui copac pe care l-ai purtat cândva într-o singură mână.","Wenn wir Bäume pflanzen, säen wir Frieden und Hoffnung.","Stell dir vor, du kehrst nach Jahren an einen Hang zurück und stehst im Schatten eines Baumes, den du einst in einer Hand trugst."],
+  ["Când încercăm să desprindem un singur lucru, îl găsim legat de toate celelalte din univers.","Un pod de lemn peste pârâul din pădure are două rosturi. Sus poartă greutatea, jos lasă loc apei să curgă.","Versuchen wir etwas für sich herauszugreifen, finden wir es mit allem anderen im Universum verbunden.","Eine Holzbrücke über dem Waldbach hat zwei Aufgaben. Oben trägt sie die Last, unten lässt sie dem Wasser seinen Lauf."],
+  ["Raiul e și sub picioarele noastre, și deasupra capului.","La următoarea plimbare printre brazi, privește o clipă în jos. Poate că între ghetele tale răsare deja o pădure.","Der Himmel ist ebenso unter unseren Füßen wie über unseren Köpfen.","Schau beim nächsten Spaziergang durch die Tannen kurz nach unten. Vielleicht wächst zwischen deinen Schuhen schon ein neuer Wald."],
+  ["Să lăsăm generației următoare onoarea țării nepătată și resursele ei neepuizate.","Pădurea are un calendar mai lung decât o companie. Unele dintre hotărârile noastre vor fi judecate de oameni care încă nu s-au născut.","Hinterlassen wir der nächsten Generation die Ehre des Landes unbefleckt und seine Naturschätze unerschöpft.","Ein Wald rechnet in längeren Zeiträumen als ein Unternehmen. Über manche Entscheidungen werden Menschen urteilen, die noch gar nicht geboren sind."],
+  ["Grai în copaci, cărți în pâraie, predici în pietre și bine în toate.","Un silvicultor poate citi o vară secetoasă într-un inel îngust. Fiecare scândură poartă o fărâmă din istoria locului.","Stimmen in Bäumen, Bücher in Bächen, Predigten in Steinen und Gutes in allem.","Ein Förster erkennt einen trockenen Sommer an einem schmalen Jahresring. Jedes Brett trägt ein Stück Ortsgeschichte."],
+  ["În pădure ne întoarcem la rațiune și credință.","Dacă la muncă măsori lemnul zi de zi, dăruiește-ți o plimbare de iarnă printre copaci pe care n-ai de gând să-i măsori.","Im Wald kehren wir zu Vernunft und Glauben zurück.","Wer im Beruf täglich Holz vermisst, darf sich einen Winterspaziergang zwischen Bäumen schenken, die er gewiss nicht messen wird."],
+  ["Trebuie să gândim altfel și să acționăm altfel.","Mormanul de talaș de ieri poate fi căldura din seara asta. Ce altceva din fabrică își așteaptă a doua întrebuințare?","Wir müssen neu denken und neu handeln.","Aus dem Spänehaufen von gestern kann die Wärme für heute Abend werden. Was wartet im Werk noch auf eine zweite Verwendung?"],
+  ["Cu timpul, fața apei a devenit o carte minunată.","Mark Twain a învățat să citească fluviul. Un sortator învață să citească scândura. Amândoi văd povești acolo unde noi vedem linii.","Die Oberfläche des Wassers wurde mit der Zeit zu einem wunderbaren Buch.","Mark Twain lernte, einen Fluss zu lesen. Ein Holzsortierer lernt, ein Brett zu lesen. Beide sehen Geschichten, wo wir Linien sehen."],
+  ["Speranța e făptura cu pene care se așază în suflet.","Fiecărui copil care atârnă o căsuță pentru păsări din resturi de pin îi dorim o primăvară cât mai gălăgioasă.","Hoffnung ist das gefiederte Wesen, das sich in der Seele niederlässt.","Jedem Kind, das ein Vogelhäuschen aus Kiefernholzresten aufhängt, wünschen wir einen richtig lauten Frühling."],
+  ["Bucură-te că suntem aici!","În povestea lui Andersen, bradul se gândește mereu la viitor. Lasă brăduțul acesta să-ți amintească să te bucuri de cei de lângă tine în seara asta.","Freu dich über unsere Gegenwart!","Andersens Tannenbaum denkt immer an die Zukunft. Dieses Bäumchen soll dich daran erinnern, dich heute Abend an den Menschen neben dir zu freuen."],
+  ["Cine nu știe spre ce port se îndreaptă nu are niciodată vânt prielnic.","Înainte să plece prima scândură din fabrică, întreabă constructorul cum arată pentru el livrarea ideală. Răspunsul te-ar putea surprinde.","Wer nicht weiß, welchen Hafen er ansteuert, für den ist kein Wind günstig.","Frag den Bauherrn vor der ersten Lieferung, wie für ihn eine perfekte Anlieferung aussieht. Die Antwort könnte dich überraschen."],
+  ["Geniul respiră în voie doar într-o atmosferă de libertate.","Dă-i unui coleg curios câteva scânduri și o după-amiază pentru încercări. Lasă loc în planurile din ianuarie pentru ce va ieși.","Genie kann nur in einer Atmosphäre der Freiheit frei atmen.","Gib einem neugierigen Kollegen ein paar Bretter und einen Nachmittag zum Experimentieren. Halte im Januar etwas Platz für das Ergebnis frei."],
+  ["Cu bunătate față de toți…","Un șofer ajuns târziu la fabrică poate fi departe de casă. O cafea caldă și o vorbă bună îi țin de urât la drum.","Mit Wohlwollen für alle …","Wer spät mit dem Lkw am Werk ankommt, ist vielleicht weit von zu Hause. Ein heißer Kaffee und ein freundliches Wort begleiten ihn ein Stück."],
+  ["Unde încep, de fapt, drepturile universale ale omului? În locuri mici, aproape de casă.","În fabrică, respectul poate începe într-o ședință în care cel mai nou coleg îndrăznește să vorbească și toată lumea se oprește să-l asculte.","Wo beginnen eigentlich die allgemeinen Menschenrechte? An kleinen Orten, nah bei uns zu Hause.","Respekt beginnt im Werk vielleicht in der Besprechung, in der das jüngste Teammitglied sich zu sprechen traut und alle zuhören."],
+  ["Picătura neîncetată macină piatra.","La o singură tăietură, o fâșie de lemn economisită pare puțin. Înmulțește-o cu producția unui an și imaginează-ți stiva de scânduri.","Steter Tropfen höhlt den Stein.","Ein schmaler Streifen gespartes Holz pro Schnitt wirkt bescheiden. Rechne ihn auf ein Jahr hoch und stell dir den Bretterstapel vor."],
+  ["Meșteșugarul care vrea să lucreze bine trebuie întâi să-și ascută uneltele.","Un meșter își face timp pentru îngrijirea uneltelor. Un șef bun are grijă ca timpul acesta să apară și în program.","Wer sein Handwerk gut ausüben will, muss zuerst sein Werkzeug schärfen.","Ein Handwerker nimmt sich Zeit für die Werkzeugpflege. Eine gute Führungskraft plant diese Zeit ein."],
+  ["Orice lucru are două toarte.","O cerință neobișnuită a clientului pare la început o complicație. Apuc-o de cealaltă toartă și s-ar putea să ai începutul unui produs nou.","Jedes Ding hat zwei Griffe.","Ein ungewöhnlicher Kundenwunsch wirkt zunächst umständlich. Am anderen Griff gefasst, könnte er der Anfang eines neuen Produkts sein."],
+  ["Gândesc, deci exist.","Un utilaj poate calcula o mie de scheme de debitare. Un om se întreabă dacă nu i-ar prinde mai bine clientului o altă lungime.","Ich denke, also bin ich.","Eine Maschine kann tausend Schnittbilder berechnen. Ein Mensch fragt sich, ob dem Kunden eine andere Länge lieber wäre."],
+  ["Uneori am crezut chiar și în șase lucruri imposibile înainte de micul dejun.","Un brăduț cu o sută de povești a fost unul dintre ale noastre. Tu ce idee imposibilă aduci la fabrică în ianuarie?","Manchmal habe ich schon vor dem Frühstück an sechs unmögliche Dinge geglaubt.","Ein Weihnachtsbaum mit hundert Geschichten war eine unserer unmöglichen Ideen. Welche bringst du im Januar mit ins Werk?"],
+  ["Drumul de o mie de li a început cu un singur pas.","O piață nouă de export poate începe cu un colet mic. În el, o bucată de molid și un bilet scris de mână.","Die Reise von tausend Li begann mit einem einzigen Schritt.","Ein neuer Exportmarkt kann mit einem kleinen Päckchen beginnen. Darin ein Stück Fichtenholz und ein handgeschriebener Gruß."],
+  ["Voi cinsti Crăciunul în inima mea și voi încerca să-l păstrez tot anul.","Ține brăduțul pe birou până în iulie. Când îți cade privirea pe el într-o marți oarecare, trimite cuiva un „mulțumesc” cât un Crăciun.","Ich werde Weihnachten im Herzen ehren und versuchen, es das ganze Jahr zu bewahren.","Lass das Bäumchen bis Juli auf dem Schreibtisch stehen. Wenn es dir an einem gewöhnlichen Dienstag auffällt, verschenke ein weihnachtlich großes Dankeschön."],
+  ["Salturile uriașe încep adesea cu pași mici.","Telefonul tău a parcurs doar câțiva centimetri ca să găsească mesajul acesta. Uneori, puțină apropiere schimbă totul.","Große Sprünge beginnen oft mit kleinen Schritten.","Dein Handy hat für diese Botschaft nur wenige Zentimeter zurückgelegt. Ein bisschen Nähe kann so viel verändern."],
+  ["Să mai bem o cupă în cinstea prieteniei.","În cinstea celor care la prima factură erau clienți și la a suta erau prieteni. Crăciun fericit!","Lasst uns noch einen Becher auf die Freundschaft trinken.","Auf die Menschen, die bei der ersten Rechnung Kunden waren und bei der hundertsten Freunde. Frohe Weihnachten!"],
+  ["Înseamnă să clădești cu drag o casă, ca și cum acolo ar urma să locuiască omul iubit.","Imaginează-ți o familie agățând luminițe sub o grindă la care au lucrat colegii noștri. Mai stai o clipă, până le aprind.","Es heißt, ein Haus mit Liebe zu bauen, als sollte ein geliebter Mensch darin wohnen.","Stell dir eine Familie vor, die Lichter an einen Balken hängt, an dem unsere Kollegen gearbeitet haben. Bleib noch, bis die Lichter angehen."],
+  ["Simplitate, simplitate, simplitate!","O bucățică de pin, o sfoară și un copil cu o pensulă. Uneori așa se naște ornamentul pe care toți îl caută primul.","Einfachheit, Einfachheit, Einfachheit!","Ein Stück Kiefernholz, etwas Schnur und ein Kind mit einem Pinsel. Manchmal entsteht so der Baumschmuck, den alle zuerst suchen."],
+  ["Nimic nu încântă ca gingășia inimii.","Cineva din atelier a făcut daruri pentru alții tot decembrie. Imaginează-ți ce chip ar face găsind un pachețel cu propriul nume.","Nichts ist so bezaubernd wie die Zartheit des Herzens.","Jemand in der Werkstatt hat den ganzen Dezember Geschenke für andere gemacht. Stell dir die Freude über ein Päckchen mit dem eigenen Namen vor."],
+  ["Am primit invitația la sărbătoarea lumii și viața mi-a fost astfel binecuvântată.","La fabrică sau la birou, să păstrăm la masa de Crăciun un loc pentru cineva aflat în prima iarnă departe de casă.","Ich wurde zum Fest dieser Welt eingeladen, und so wurde mein Leben gesegnet.","Ob im Werksort oder im Stadtbüro, halten wir an der Weihnachtstafel einen Platz für jemanden frei, der den ersten Winter fern der Heimat verbringt."],
+  ["Să năzuiești, să cauți, să găsești și să nu cedezi.","Celor care au desăvârșit anul acesta o îmbinare, un proces sau un parteneriat, le dorim bucuria liniștită de a vedea cum totul se potrivește.","Streben, suchen, finden und nicht weichen.","Wer dieses Jahr an einer Verbindung, einem Verfahren oder einer Partnerschaft gefeilt hat, dem wünschen wir die stille Freude, wenn endlich alles passt."],
+  ["Învăț cu bucurie ca să pot da și altora învățătura mea.","Dacă te întreabă un copil cum vorbește brăduțul, ia un scaun. Poate că petreci Crăciunul cu un viitor inginer HS Timber.","Ich lerne gern, um lehren zu können.","Fragt ein Kind, wie dieses Bäumchen sprechen kann, zieh einen Stuhl heran. Vielleicht feierst du gerade mit einem künftigen Ingenieur von HS Timber."],
+  ["Clădește, așadar, astăzi, trainic și sigur.","Să-ți fie grinzile de deasupra capului trainice, masa din față îmbelșugată și oamenii din jur dragi. Crăciun fericit!","Baue also heute fest und sicher.","Mögen die Balken über dir stark, der Tisch vor dir reich gedeckt und die Menschen um dich herum dir lieb sein. Frohe Weihnachten!"]
+];
 const params = new URLSearchParams(location.search);
 const select = id => document.getElementById(id);
-const memoryKey = 'hs-timber:christmas:v1';
+const rawTag = params.get("t");
+const tag = params.getAll('t').length===1 && /^[0-9]{1,6}$/.test(rawTag) && Number(rawTag)<300
+  ? String(Number(rawTag)).padStart(3,"0") : null;
+const previewLang=['ro','en','de'].includes(params.get('lang')) ? params.get('lang') : 'en';
+const lang = tag===null ? previewLang : ['ro','en','de'][Number(tag[0])];
+const track = tag!==null && !params.has('card') && !params.has('all');
+const texts={
+  ro:['Crăciun fericit','Un alt gând','100 de gânduri de Crăciun','Fiecare citat este urmat de un mesaj pentru HS Timber. Citatele sunt traduse sau adaptate. Apasă pe autor pentru sursă.','Caută un autor sau un cuvânt','Toate temele','Vezi mesajul','din','Niciun rezultat','sursa se deschide într-o filă nouă','„','”'],
+  en:['Merry Christmas','Another thought','A hundred Christmas thoughts','Explore all 100 messages from the little Christmas tree. Each quotation or excerpt is followed by a story or reflection about the world of timber. Select the author to read the source.','Search by author or word','All themes','View this card','of','No matches','opens in a new tab','“','”'],
+  de:['Frohe Weihnachten','Ein neuer Gedanke','Hundert Weihnachtsgedanken','Auf jedes Zitat folgt ein Gedanke für HS Timber. Die Zitate wurden übersetzt oder sinngemäß übertragen. Wähle den Autor, um die Quelle zu öffnen.','Autor oder Stichwort suchen','Alle Themen','Karte ansehen','von','Keine Treffer','Quelle in neuem Tab öffnen','„','“']
+}[lang];
+const themes={
+ en:englishThemes,
+ ro:['Începuturi mici','În jurul lumii','Arta de a construi','Idei în fabrică','Cuvântul dat','Orașul și fabrica','Oamenii de lângă noi','Pădurea de mâine','Un alt fel de a lucra','Crăciun acasă'],
+ de:['Kleine Anfänge','Rund um die Welt','Die Kunst des Bauens','Ideen im Werk','Wort halten','Die Stadt und ihr Werk','Menschen an unserer Seite','Der Wald von morgen','Neue Wege bei der Arbeit','Weihnachten zu Hause']
+}[lang];
+const cards = originals.map((card,i)=>{
+  if(lang==='en')return card;
+  const j=lang==='ro'?0:2;
+  const author=lang==='ro'?({Plato:'Platon',Aristotle:'Aristotel',Socrates:'Socrate',Epictetus:'Epictet','Queen Elizabeth II':'Regina Elisabeta a II-a'}[card.author]||card.author)
+    :({Plato:'Platon',Aristotle:'Aristoteles',Socrates:'Sokrates',Epictetus:'Epiktet',Confucius:'Konfuzius','Queen Elizabeth II':'Königin Elisabeth II.'}[card.author]||card.author);
+  return {...card,author,quote:translations[i][j],message:translations[i][j+1]};
+});
+document.documentElement.lang=lang;
+document.title=texts[0]+' · HS Timber Group';
+document.querySelector('.verse h1').textContent=texts[0];
+select('next').lastChild.textContent=texts[1];
+const quoted=card=>texts[10]+card.quote+texts[11];
+const memoryKey='hs-timber:christmas:v1'+(lang==='en'?'':':'+lang);
+
+// Only count a new tagged document or an explicit request for another message.
+function count(kind) {
+  if(!track || location.origin!=='https://3dartisan.github.io')return;
+  fetch('https://hs-timber-nfc-334.civil-peach-5289.chatgpt.site/api/count',{
+    method:'POST',credentials:'omit',keepalive:true,referrerPolicy:'no-referrer',
+    body:kind+':'+tag
+  }).catch(()=>{ /* The greeting works without the counter. */ });
+}
 let seen = [];
 let storageOK = true;
 const valid = new Set(cards.map(card=>card.id));
@@ -276,12 +418,12 @@ function draw() {
 
 function show(card) {
   const words = select('words'), ref = select('reference');
-  words.textContent = '“'+card.quote+'”';
+  words.textContent = quoted(card);
   words.className = card.quote.length>77 ? 'long' : card.quote.length>45 ? 'medium' : '';
   ref.firstElementChild.textContent = card.author;
   ref.href = card.url;
   ref.title = card.work;
-  ref.setAttribute('aria-label',card.author+' — '+card.work+' (opens in a new tab)');
+  ref.setAttribute('aria-label',card.author+' — '+card.work+' ('+texts[9]+')');
   select('note').textContent = card.message;
   select('current').dataset.card = card.id;
 }
@@ -289,7 +431,15 @@ function show(card) {
 function library() {
   select('gift').hidden = true;
   select('library').hidden = false;
-  document.title = '100 Christmas messages · HS Timber Group';
+  document.title = texts[2]+' · HS Timber Group';
+  document.querySelector('#library h1').textContent=texts[2];
+  document.querySelector('#library p').textContent=texts[3];
+  select('search').placeholder=texts[4];
+  select('search').setAttribute('aria-label',texts[4]);
+  select('theme').options[0].textContent=texts[5];
+  select('theme').setAttribute('aria-label',texts[5]);
+  select('languages').value=lang;
+  select('languages').onchange=()=>location.search='?all=1&lang='+select('languages').value;
   const theme = select('theme'), search=select('search'), list=select('list');
   themes.forEach((name,i)=>theme.add(new Option(name,String(i))));
   const fold = value=>value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -312,19 +462,19 @@ function library() {
       last=group;
       const item=add(list,'article','','');
       add(item,'span','count',num);
-      add(item,'blockquote','','“'+card.quote+'”');
+      add(item,'blockquote','',quoted(card));
       const source=add(item,'a','source',card.author+' · '+card.work+' ↗');
       source.href=card.url;
       source.target='_blank';
       source.rel='noopener noreferrer';
       add(item,'p','',card.message);
-      const preview=add(item,'a','preview','View this card →');
-      preview.href='?card='+card.id;
+      const preview=add(item,'a','preview',texts[6]);
+      preview.href='?card='+card.id+'&lang='+lang;
       preview.target='_blank';
       preview.rel='noopener';
       count++;
     }
-    select('results').textContent=count ? count+' of '+cards.length : 'No matches';
+    select('results').textContent=count ? count+' '+texts[7]+' '+cards.length : texts[8];
   }
   theme.addEventListener('change',filter);
   search.addEventListener('input',filter);
@@ -335,28 +485,20 @@ if(params.get('all')==='1') {
   library();
 } else {
   const preview=cards.find(card=>card.id===Number(params.get('card')));
-  const advance=()=>{
-    if(navigator.locks) navigator.locks.request(memoryKey,draw).catch(draw);
-    else draw();
+  const advance=(event)=>{
+    const render=()=>{draw();count(event)};
+    if(navigator.locks) navigator.locks.request(memoryKey,render).catch(render);
+    else render();
   };
   if(preview)show(preview);
-  else advance();
+  else if(document.prerendering) document.addEventListener('prerenderingchange',()=>advance('open'),{once:true});
+  else advance('open');
   select('next').addEventListener('click',()=>{
     if(params.has('card')){
       params.delete('card');
       try {history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));} catch {}
     }
-    advance();
-  });
-  // A phone can bring an existing tag tab to the foreground instead of loading it anew.
-  // Keep the current thought when the reader follows the source and comes back.
-  let hidden = false, sourceOpened = false;
-  select('reference').addEventListener('click',()=>{sourceOpened=true});
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden) {hidden=true;return}
-    if(hidden && !sourceOpened && !params.has('card'))advance();
-    hidden=false;
-    sourceOpened=false;
+    advance('more');
   });
 }
 </script>
