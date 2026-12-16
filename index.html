@@ -1,238 +1,439 @@
 <!doctype html>
-<html lang="ro">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#19152a">
-<title>Hacks of Life · Oracolul dulciurilor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#092f2e">
+<meta name="description" content="A Christmas gift for the people of HS Timber. A hundred quotations and stories about wood, ingenuity and friendship.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23092f2e'/%3E%3Cpath d='M32 5 17 29h7L10 51h19v8h6v-8h19L40 29h7Z' fill='%23f4ce8d'/%3E%3C/svg%3E">
+<title>A Christmas thought · HS Timber Group</title>
 <style>
-:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #19152a; color: #fff6eb; }
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 1.3rem;
-background: radial-gradient(ellipse at 90% 8%, #552c4f, transparent 56%), #19152a; }
-main { width: min(100%, 38rem); }
-h1 { margin: 0 0 1.1rem; color: #ffcbaa; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; }
-article { padding: clamp(1.5rem, 6vw, 3rem); background: #282136; border: 1px solid #6c4a66; border-radius: 2rem; }
-#credit { color: #ffcbaa; margin: -1rem 0 1.5rem; line-height: 1.5; }
-#credit a { color: inherit; }
-blockquote { margin: .6rem 0 1.8rem; font: clamp(1.7rem, 6vw, 2.8rem)/1.22 Georgia, serif; }
-button { min-height: 48px; padding: .65rem 1.15rem; background: #ffcbaa; color: #241a2d; border: 0; border-radius: 2rem; font: inherit; font-weight: 650; cursor: pointer; }
-button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+:root { color-scheme:dark; --ink:#082e2d; --white:#fff9eb; --gold:#f2d394; --text:#dceae3; --serif:Georgia,'Times New Roman',serif; font:100%/1.5 system-ui,-apple-system,sans-serif; }
+* { box-sizing:border-box }
+body { margin:0; color:var(--white); background:#052423; background-image:radial-gradient(ellipse at 50% 20%,#23514b 0,transparent 70%); min-height:100svh; }
+a { color:var(--gold); text-underline-offset:.22em }
+:focus-visible { outline:2px solid #fff9eb; outline-offset:5px }
+button,input,select { font:inherit }
+[hidden] { display:none !important }
+#gift { min-height:100svh; display:grid; place-items:center; padding:24px; }
+.letter { position:relative; isolation:isolate; width:min(100%,36rem); overflow:hidden; text-align:center; background:var(--ink); border-radius:24px; box-shadow:0 24px 80px #00171465,0 0 0 1px #b1c9a638 }
+.sky { position:relative; height:clamp(170px,29svh,290px); overflow:hidden; background:linear-gradient(#0b3331,#43756d) }
+#landscape { display:block; position:absolute; width:100%; height:100%; inset:0 }
+.brand { font:600 .71rem/1.3 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.25em; color:var(--gold); margin:0; padding-left:.25em }
+header .brand { position:relative; padding-top:clamp(17px,3.2svh,32px); text-shadow:0 1px 5px #072620 }
+.verse { padding:0 clamp(22px,6.6vw,49px) clamp(24px,4.7svh,45px); position:relative; margin-top:-1px }
+h1,h2,p,blockquote { margin:0 }
+h1 { font:italic clamp(1.48rem,5.1vw,1.9rem)/1.2 var(--serif); color:var(--gold) }
+h1::before,h1::after { content:'✦'; font:normal .55em Georgia,serif; margin:0 .77em; vertical-align:16% }
+#words { margin-top:clamp(18px,3.6svh,34px); font:normal clamp(1.85rem,7.7vw,2.52rem)/1.14 var(--serif); text-wrap:balance; letter-spacing:-.018em; }
+#words.medium { font-size:clamp(1.65rem,6.75vw,2.15rem) }
+#words.long { font-size:clamp(1.39rem,5.95vw,1.95rem); line-height:1.2 }
+#reference { display:inline-flex; min-height:42px; align-items:center; justify-content:center; gap:6px; font-size:.91rem; font-weight:520; text-decoration:none; margin-top:6px }
+#reference:hover span { text-decoration:underline }
+#reference svg { width:.86em; height:.86em; flex:none }
+.divider { margin:clamp(6px,1.25svh,12px) auto clamp(13px,2.3svh,23px); display:flex; align-items:center; justify-content:center; gap:12px; color:var(--gold) }
+.divider:before,.divider:after { content:''; height:1px; width:46px; background:#eacb8c77 }
+#note { font-size:clamp(1rem,3.95vw,1.14rem); line-height:1.55; color:var(--text); text-wrap:pretty; max-width:26em; margin:auto }
+#next { display:inline-flex; align-items:center; justify-content:center; gap:11px; height:48px; font-size:.94rem; font-weight:550; padding:0 23px; margin-top:clamp(22px,4svh,37px); cursor:pointer; color:var(--gold); border-radius:30px; border:1px solid #dcbf84a3; background:transparent }
+#next svg { width:18px; height:18px }
+#next:hover,#next:active { background:var(--gold); color:#082e2d }
+@media (max-width:620px) {
+  #gift { padding:0; align-items:stretch }
+  .letter { border-radius:0; width:100%; box-shadow:none; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-start }
+  .sky { height:clamp(158px,34svh,81vw); flex:none }
+  .verse { margin-block:auto; padding-bottom:max(28px,env(safe-area-inset-bottom)); padding-top:1.3svh }
+  header .brand { padding-top:max(2.85svh,env(safe-area-inset-top)) }
+  #note { max-width:24em; font-size:clamp(1.02rem,4.35vw,1.18rem) }
+  #words:not(.medium):not(.long) { font-size:clamp(1.9rem,8.65vw,2.4rem) }
+  #reference {font-size:1rem}
+  #next { min-width:190px }
+  h1 { font-size:clamp(1.5rem,6.7vw,2rem) }
+}
+@media (max-height:730px) {
+  .sky {height:clamp(130px,30svh,210px)}
+  .verse {padding-top:0; padding-bottom:18px}
+  #words {margin-top:16px}
+  .sky .brand {padding-top:2svh}
+  #words:not(.medium):not(.long) {font-size:1.9rem}
+  #reference {margin-top:2px}
+  #next {margin-top:19px}
+  #note {font-size:1rem; line-height:1.45}
+  .divider {margin-block:4px 12px}
+}
+@media (max-width:355px),(max-height:590px) {
+  .sky {height:155px}
+  .sky .brand {font-size:.64rem; padding-top:9px}
+  .verse {padding-inline:18px}
+  h1 {font-size:1.3rem}
+  #words.long {font-size:1.26rem}
+  #words.medium {font-size:1.45rem}
+  #words:not(.medium):not(.long) {font-size:1.67rem}
+  #note {font-size:.96rem}
+  #reference {font-size:.92rem}
+}
+#library { width:min(100%,75rem); margin:auto; padding:clamp(24px,5vw,70px) clamp(18px,4vw,48px) 70px }
+#library h1 { font:normal clamp(2.1rem,5.3vw,4.1rem)/1.1 var(--serif); margin:18px 0; color:inherit; letter-spacing:-.03em; text-wrap:balance }
+#library h1:before,#library h1:after { display:none }
+#library p { color:var(--text); max-width:72ch }
+#library .brand { color:var(--gold) }
+.search { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:26px 0 30px }
+.search input,.search select { border:1px solid #89ac9570; background:#103733; border-radius:9px; color:inherit; min-width:0; padding:11px 15px; flex:1 1 16rem; width:100% }
+input::placeholder { color:#bcd2c7 }
+#results { font-size:.9rem; color:var(--gold); min-width:7rem; text-align:center }
+#list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr)); gap:16px }
+#list h2 { grid-column:1/-1; font:italic 1.8rem var(--serif); margin:25px 0 4px; color:var(--gold) }
+#list article { min-width:0; padding:clamp(20px,3vw,34px); background:#103a37; border:1px solid #ced5ad2e; border-radius:18px; display:flex; flex-direction:column; gap:14px; break-inside:avoid }
+#list blockquote { font:1.55rem/1.22 var(--serif); text-wrap:balance }
+#list .source { color:var(--gold); font-size:.88rem; text-decoration:none; margin-bottom:3px; align-self:flex-start }
+#list .source:hover {text-decoration:underline}
+#list .preview { margin-top:auto; padding-top:7px; color:#c2d7cd; font-size:.83rem; align-self:flex-start }
+#list .count { color:var(--gold); font-weight:600; letter-spacing:.13em; font-size:.75rem }
+@media print {
+  :root {color-scheme:light} body {background:white}
+  #library * {color:#052423 !important} #library {padding:0}
+  .search,#list .preview {display:none} #list {display:block}
+  #list article {background:white; border:1px solid #999; margin:10px 0; gap:8px; padding:16px} #list h2 {break-after:avoid}
+}
 </style>
 </head>
 <body>
-<main>
-<h1>Hacks of Life · Oracolul dulciurilor</h1>
-<article>
-<blockquote id="quote" aria-live="polite"></blockquote>
-<p id="credit" hidden><a id="source"></a></p>
-<button type="button" id="next" hidden>Altă întrebare</button>
-<noscript>Activează JavaScript ca să vezi întrebările.</noscript>
-</article>
+<main id="gift">
+<div class="letter">
+<header class="sky">
+<svg id="landscape" viewBox="0 0 800 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<p class="brand">HS Timber Group</p>
+</header>
+<div class="verse">
+<h1>Merry Christmas</h1>
+<div id="current" aria-live="polite" aria-atomic="true">
+<blockquote id="words"></blockquote>
+<a id="reference" target="_blank" rel="noopener noreferrer"><span></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
+<div class="divider" aria-hidden="true"><svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path id="ice" d="M0-11V11M-3-8l3 3 3-3M-3 8l3-3 3 3"/><use href="#ice" transform="rotate(60)"/><use href="#ice" transform="rotate(120)"/></svg></div>
+<p id="note"></p>
+</div>
+<button type="button" id="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M2 6h3c5 0 9 12 14 12h3m-4-4 4 4-4 4M2 18h3c2 0 3-1 5-3.5M14 9.5C16 7 17 6 19 6h3m-4-4 4 4-4 4"/></svg>Another thought</button>
+<noscript>Please enable JavaScript to open your Christmas message.</noscript>
+</div>
+</div>
+</main>
+<main id="library" hidden>
+<p class="brand">HS Timber Group</p>
+<h1>A hundred Christmas thoughts</h1>
+<p>Explore all 100 messages from the little Christmas tree. Each quotation or excerpt is followed by a story or reflection about the world of timber. Select the author to read the source.</p>
+<div class="search">
+<input id="search" type="search" placeholder="Search by author or word" aria-label="Search by author or word">
+<select id="theme" aria-label="Filter by theme"><option value="">All themes</option></select>
+<output id="results" aria-live="polite"></output>
+</div>
+<div id="list"></div>
 </main>
 <script>
 const cards = [
-  {
-    "id": 1,
-    "text": "Ce-ar fi să trimiți tu primul mesaj, cât fursecurile sunt încă la cuptor?"
-  },
-  {
-    "id": 2,
-    "text": "Dacă ai coace un singur fursec de probă, ce idee ai testa azi la scară mică?"
-  },
-  {
-    "id": 3,
-    "text": "Ce prieten ai invita la ultima felie, chiar dacă asta înseamnă s-o tai în două?"
-  },
-  {
-    "id": 4,
-    "text": "Dacă un blat lăsat la răcit se unge mai ușor cu cremă, ce conversație ar câștiga dintr-o pauză de zece minute?"
-  },
-  {
-    "id": 5,
-    "text": "Ce mic dezastru ai putea servi în pahare, cum faci cu un blat care s-a rupt?"
-  },
-  {
-    "id": 6,
-    "text": "Dacă poți cântări făina în loc s-o ghicești, ce lucru ai putea întreba direct azi?"
-  },
-  {
-    "id": 7,
-    "text": "Cui i-ai lăsa un fursec pe birou și ce i-ai scrie pe bilețel?"
-  },
-  {
-    "id": 8,
-    "text": "Dacă două arome merg bine împreună abia după ce le guști, pe cine ai invita să faceți echipă?"
-  },
-  {
-    "id": 9,
-    "text": "Ce veste bună merită sărbătorită azi cu o gogoașă?"
-  },
-  {
-    "id": 10,
-    "text": "Dacă pui nucile la rumenit înainte de a le adăuga în aluat, ce detaliu mic ar face și planul tău mai bun?"
-  },
-  {
-    "id": 11,
-    "text": "Ce-ai face cu o oră liberă, dacă singura ta obligație ar fi să te bucuri de ea și de un ecler?"
-  },
-  {
-    "id": 12,
-    "text": "Ce promisiune mică ai putea ține până se răcesc brioșele?"
-  },
-  {
-    "id": 13,
-    "text": "Dacă aluatul fraged cere mâini ușoare, unde ai putea să o lași mai moale azi?"
-  },
-  {
-    "id": 14,
-    "text": "Când tai cheesecake-ul cu un cuțit cald și șters, ce task ți-ar prinde bine să-l pregătești la fel de simplu?"
-  },
-  {
-    "id": 15,
-    "text": "Ce rețetă ai cere cuiva din familie înainte să uiți cât de mult îți place ce face?"
-  },
-  {
-    "id": 16,
-    "text": "Dacă ai putea pune la congelator o porție de aluat pentru o zi grea, ce alt gest i-ai pregăti versiunii tale de mâine?"
-  },
-  {
-    "id": 17,
-    "text": "Ce desert ai boteza după cea mai bună întâmplare de săptămâna asta?"
-  },
-  {
-    "id": 18,
-    "text": "Ce gust ai încerca o dată, doar ca să ai propria părere despre el?"
-  },
-  {
-    "id": 19,
-    "text": "Dacă o coajă de portocală poate parfuma tot zahărul, ce detaliu ți-a schimbat în bine ziua?"
-  },
-  {
-    "id": 20,
-    "text": "Ce ai face azi dacă ai fi la fel de curios ca atunci când desfaci o cutie de prăjituri?"
-  },
-  {
-    "id": 21,
-    "text": "Ce-ai pune în mailul ăla dificil dacă ai avea voie să scrii doar cât încape pe un biscuit?"
-  },
-  {
-    "id": 22,
-    "text": "Dacă ai tăia tortul în felii cât să ajungă tuturor, cui i-ai face loc la masă?"
-  },
-  {
-    "id": 23,
-    "text": "Când cuptorul tău coace mai repede decât spune rețeta, ce alt sfat merită adaptat la ritmul tău?"
-  },
-  {
-    "id": 24,
-    "text": "Dacă ar trebui să alegi o singură glazură pentru săptămâna asta, ce bucurie ai pune deasupra?"
-  },
-  {
-    "id": 25,
-    "text": "Ce plan ar deveni mai ușor dacă l-ai împărți în porții cât o brioșă?"
-  },
-  {
-    "id": 26,
-    "text": "Dacă ți s-au lipit fursecurile între ele, e momentul să le separi sau ai inventat un mega-fursec?"
-  },
-  {
-    "id": 27,
-    "text": "Ce lucru bun ai aflat de la cineva cu gusturi complet diferite de ale tale?"
-  },
-  {
-    "id": 28,
-    "text": "Dacă ai mai avea loc în cutie pentru un singur macaron, pe care l-ai alege doar pentru tine?"
-  },
-  {
-    "id": 29,
-    "text": "Ce ai face pentru un prieten care a avut o zi amară, înainte să-i propui vreo soluție?"
-  },
-  {
-    "id": 30,
-    "text": "Dacă prăjitura iese cam strâmbă, cui i-ai trimite poza și ai povesti și partea amuzantă?"
-  },
-  {
-    "id": 31,
-    "text": "Ce întrebare ai pune cuiva nou în timp ce vă așteptați clătitele?"
-  },
-  {
-    "id": 32,
-    "text": "Dacă fiecare ar aduce la masă desertul preferat, ce ar afla ceilalți despre tine?"
-  }
+  {"id":1,"quote":"Little strokes fell great oaks.","author":"Benjamin Franklin","work":"The Way to Wealth · 1758","url":"https://www.gutenberg.org/cache/epub/43855/pg43855-images.html","message":"This little tree was made one layer at a time. At HS Timber, that’s how trust grows too, one promise kept at a time."},
+  {"id":2,"quote":"But let us begin.","author":"John F. Kennedy","work":"Inaugural Address · 1961","url":"https://www.archives.gov/milestone-documents/president-john-f-kennedys-inaugural-address","message":"Somewhere, a house is still a pencil line on paper. At HS Timber, we get to help turn that line into a beam."},
+  {"id":3,"quote":"Honesty is always the best policy.","author":"George Washington","work":"Farewell Address · 1796","url":"https://avalon.law.yale.edu/18th_century/washing.asp","message":"The finest compliment a timber supplier can hear may be the simplest. “It arrived exactly as promised.”"},
+  {"id":4,"quote":"The tree which fills the arms grew from the tiniest sprout.","author":"Lao Tzu","work":"Tao Te Ching · Chapter 64","url":"https://www.gutenberg.org/cache/epub/216/pg216-images.html","message":"Hold this little tree in your palm. Now imagine the years it takes a real fir to grow wider than your embrace."},
+  {"id":5,"quote":"Rejoice in thy growth!","author":"Hans Christian Andersen","work":"The Fir Tree","url":"https://www.gutenberg.org/cache/epub/1597/pg1597-images.html","message":"A pencil mark on a wooden doorframe can tell a whole year’s story. What would you mark on yours this Christmas?"},
+  {"id":6,"quote":"The beginning is the most important part of any work.","author":"Plato","work":"The Republic · Book II","url":"https://www.gutenberg.org/cache/epub/1497/pg1497-images.html","message":"The best question we can ask a new customer comes before the first cut. “What are you hoping to build?”"},
+  {"id":7,"quote":"From so simple a beginning endless forms most beautiful and most wonderful have been, and are being, evolved.","author":"Charles Darwin","work":"On the Origin of Species · Chapter XIV","url":"https://www.gutenberg.org/cache/epub/1228/pg1228-images.html","message":"A fir seed fits on a fingertip. Picture all the things its wood might become, from a violin to the rafters of a concert hall."},
+  {"id":8,"quote":"What good shall I do this day?","author":"Benjamin Franklin","work":"Autobiography · Plan for Moral Perfection","url":"https://www.gutenberg.org/cache/epub/20203/pg20203-images.html","message":"Maybe it’s as simple as calling the colleague who taught you to read the grain and telling them you still do it their way."},
+  {"id":9,"quote":"Plants are fashioned by cultivation, man by education.","author":"Jean-Jacques Rousseau","work":"Émile","url":"https://www.gutenberg.org/cache/epub/5427/pg5427-images.html","message":"The first time an apprentice spots a knot before the instructor does, two people go home smiling."},
+  {"id":10,"quote":"Nothing great was ever achieved without enthusiasm.","author":"Ralph Waldo Emerson","work":"Essays, First Series","url":"https://www.gutenberg.org/cache/epub/2944/pg2944-images.html","message":"Somebody thought a Christmas tree small enough for a desk should have a hundred things to say. Here you are, listening."},
+  {"id":11,"quote":"Peace, commerce, and honest friendship with all nations.","author":"Thomas Jefferson","work":"First Inaugural Address · 1801","url":"https://avalon.law.yale.edu/19th_century/jefinau1.asp","message":"A beam made in Rădăuți can become part of a home in Japan. The first thing to travel that distance is a promise."},
+  {"id":12,"quote":"Is it not delightful to have friends coming from distant quarters?","author":"Confucius","work":"The Analects · James Legge translation","url":"https://www.gutenberg.org/cache/epub/3330/pg3330-images.html","message":"May the next voice you recognise from a hundred calls about timber deliveries be the one greeting you at the door."},
+  {"id":13,"quote":"Europe will not be made all at once.","author":"Robert Schuman","work":"The Schuman Declaration · 1950","url":"https://european-union.europa.eu/principles-countries-history/history-eu/1945-59/schuman-declaration-may-1950_en","message":"A Romanian mill, an Austrian office and a Finnish colleague working through the same drawing. Sometimes Europe fits around one table."},
+  {"id":14,"quote":"I am a part of all that I have met.","author":"Alfred, Lord Tennyson","work":"Ulysses","url":"https://poets.org/poem/ulysses/print","message":"Ask a timber trader where they learned their craft. Chances are you’ll hear a list of people, followed by a list of countries."},
+  {"id":15,"quote":"But let us never fear to negotiate.","author":"John F. Kennedy","work":"Inaugural Address · 1961","url":"https://www.archives.gov/milestone-documents/president-john-f-kennedys-inaugural-address","message":"A builder needs an earlier delivery. A mill needs time to dry the wood. A good conversation might put the first half of the order on the road."},
+  {"id":16,"quote":"It is not down in any map. True places never are.","author":"Herman Melville","work":"Moby-Dick","url":"https://www.gutenberg.org/cache/epub/2701/pg2701-images.html","message":"The map shows where our mills are. Ask the people who work there and you’ll find out where to get the best coffee before the early shift."},
+  {"id":17,"quote":"Should auld acquaintance be forgot, and never brought to mind?","author":"Robert Burns","work":"Auld Lang Syne","url":"https://poets.org/poem/auld-lang-syne","message":"Think back to the person who placed that first small order. An unexpected call at Christmas could be the start of another good year together."},
+  {"id":18,"quote":"Cultivate peace and harmony with all.","author":"George Washington","work":"Farewell Address · 1796","url":"https://avalon.law.yale.edu/18th_century/washing.asp","message":"A few words of thanks in a customer’s own language can travel further than the timber."},
+  {"id":19,"quote":"Associate with those who will make a better man of you.","author":"Seneca","work":"Moral Letters to Lucilius · Letter 7","url":"https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_7","message":"The best customers leave us with more than an order. Their exacting questions can teach a whole mill a new skill."},
+  {"id":20,"quote":"One half of the world cannot understand the pleasures of the other.","author":"Jane Austen","work":"Emma","url":"https://www.gutenberg.org/cache/epub/158/pg158-images.html","message":"A snow-covered fir in Finland and a warm December evening in Argentina belong to the same HS Timber Christmas."},
+  {"id":21,"quote":"We shape our buildings and afterwards our buildings shape us.","author":"Winston Churchill","work":"House of Commons · 28 October 1943","url":"https://api.parliament.uk/historic-hansard/commons/1943/oct/28/house-of-commons-rebuilding","message":"An architect draws a long wooden bench by the window. Years later, that’s where the whole family squeezes in for a photograph."},
+  {"id":22,"quote":"Have nothing in your houses that you do not know to be useful, or believe to be beautiful.","author":"William Morris","work":"Hopes and Fears for Art · The Beauty of Life","url":"https://www.gutenberg.org/cache/epub/3773/pg3773-images.html","message":"A beautifully made wooden chair can be both. At Christmas, the most useful one is the extra chair."},
+  {"id":23,"quote":"By building well men will become good builders.","author":"Aristotle","work":"Nicomachean Ethics · Book II","url":"https://www.gutenberg.org/cache/epub/8438/pg8438-images.html","message":"Every straight cut an apprentice makes today is practice for a window that will close perfectly for years."},
+  {"id":24,"quote":"When we build, let us think that we build for ever.","author":"John Ruskin","work":"The Seven Lamps of Architecture · The Lamp of Memory","url":"https://www.gutenberg.org/cache/epub/35898/pg35898-images.html","message":"Imagine a child looking up at a ceiling beam today and pointing out the same knot to a grandchild one day."},
+  {"id":25,"quote":"Work is love made visible.","author":"Kahlil Gibran","work":"The Prophet · On Work","url":"https://www.gutenberg.org/cache/epub/58585/pg58585-images.html","message":"Somebody sanded the underside of that table, too. Run your fingers along the edge and you’ll know."},
+  {"id":26,"quote":"All the world’s a stage.","author":"William Shakespeare","work":"As You Like It · Act II","url":"https://www.gutenberg.org/cache/epub/1523/pg1523-images.html","message":"A stage needs floorboards. Here’s to the people whose work holds up the entire performance, long after the lights go down."},
+  {"id":27,"quote":"I hear America singing, the varied carols I hear.","author":"Walt Whitman","work":"Leaves of Grass · I Hear America Singing","url":"https://www.gutenberg.org/cache/epub/1322/pg1322-images.html","message":"A workshop has its own Christmas music. There’s the soft swish of a hand plane, the tap of a mallet and someone humming off key."},
+  {"id":28,"quote":"The heart has its reasons, which reason does not know.","author":"Blaise Pascal","work":"Pensées","url":"https://www.gutenberg.org/cache/epub/18269/pg18269-images.html","message":"You can measure a kitchen table in millimetres. Try measuring what it means to the family that gathers there every December."},
+  {"id":29,"quote":"Experience never errs.","author":"Leonardo da Vinci","work":"The Notebooks · Jean Paul Richter","url":"https://www.gutenberg.org/cache/epub/5000/pg5000-images.html","message":"A drawing tells you how a joint should fit. That quiet click when the two pieces slide home tells you how it actually fits."},
+  {"id":30,"quote":"One to-day is worth two to-morrows.","author":"Benjamin Franklin","work":"The Way to Wealth · 1758","url":"https://www.gutenberg.org/cache/epub/43855/pg43855-images.html","message":"An hour spent making a good template today can give a whole workshop an easier January."},
+  {"id":31,"quote":"Have the courage to use your own understanding.","author":"Immanuel Kant","work":"What Is Enlightenment? · 1784","url":"https://www.columbia.edu/acis/ets/CCREAD/etscc/kant.html","message":"When the screen says one thing and the grain says another, the most valuable person in the mill may be the one who asks for a second look."},
+  {"id":32,"quote":"The Analytical Engine weaves algebraical patterns just as the Jacquard-loom weaves flowers and leaves.","author":"Ada Lovelace","work":"Notes on the Analytical Engine · Note A","url":"https://www.fourmilab.ch/babbage/sketch.html","message":"Give Ada a tour of a modern sawmill. Imagine her delight at seeing a computer find a pattern of boards inside a log."},
+  {"id":33,"quote":"Failure is only the opportunity more intelligently to begin again.","author":"Henry Ford","work":"My Life and Work · with Samuel Crowther","url":"https://www.gutenberg.org/cache/epub/7213/pg7213-images.html","message":"Keep the first crooked prototype on the shelf. When the next one fits, you’ll have a very good story for the new engineer."},
+  {"id":34,"quote":"The most beautiful experience we can have is the mysterious.","author":"Albert Einstein","work":"The World as I See It · 1930","url":"https://history.aip.org/exhibits/einstein/essay.htm","message":"How did a tiny fir tree know which words to give you? Someone hid a little engineering beneath the Christmas magic."},
+  {"id":35,"quote":"A wise man, therefore, proportions his belief to the evidence.","author":"David Hume","work":"An Enquiry Concerning Human Understanding","url":"https://www.gutenberg.org/cache/epub/9662/pg9662-images.html","message":"Two people at the mill have different ideas for getting more boards from a log. The nicest way to settle it is to run both trials."},
+  {"id":36,"quote":"It keeps alive our sense of wonder by showing familiar things in an unfamiliar aspect.","author":"Bertrand Russell","work":"The Problems of Philosophy · Chapter XV","url":"https://www.gutenberg.org/cache/epub/5827/pg5827-images.html","message":"Look at the end of a board as if you’d never seen wood before. You’re holding a calendar that grew in the rain."},
+  {"id":37,"quote":"The true creator is necessity, who is the mother of our invention.","author":"Plato","work":"The Republic · Book II","url":"https://www.gutenberg.org/cache/epub/1497/pg1497-images.html","message":"Somebody needed a panel light enough to travel in a caravan. A question about weight gave wood a new way to see the world."},
+  {"id":38,"quote":"Gray are all theories, and green alone Life’s golden tree.","author":"Johann Wolfgang von Goethe","work":"Faust · Part I, translated by Bayard Taylor","url":"https://www.gutenberg.org/files/14591/14591-h/14591-h.htm","message":"Every idea for a better mill deserves a day on the factory floor. It may come back covered in sawdust and twice as good."},
+  {"id":39,"quote":"Begin at the beginning.","author":"Lewis Carroll","work":"Alice’s Adventures in Wonderland","url":"https://www.gutenberg.org/cache/epub/11/pg11-images.html","message":"Before you ask how fast a machine can run, ask the person who uses it which part of the day they’d most like to make easier."},
+  {"id":40,"quote":"The credit belongs to the man who is actually in the arena.","author":"Theodore Roosevelt","work":"Citizenship in a Republic · 1910","url":"https://en.wikisource.org/wiki/Citizenship_in_a_Republic","message":"Here’s to the colleague who volunteered for the first trial and stayed to write down what the rest of us could learn."},
+  {"id":41,"quote":"Well done is better than well said.","author":"Benjamin Franklin","work":"Poor Richard’s Almanack · 1737","url":"https://en.wikiquote.org/wiki/Benjamin_Franklin","message":"A sample board and a full shipment should tell exactly the same story. That’s a promise you can run your hand over."},
+  {"id":42,"quote":"By doing just actions we come to be just.","author":"Aristotle","work":"Nicomachean Ethics · Book II","url":"https://www.gutenberg.org/cache/epub/8438/pg8438-images.html","message":"An invoice is a few euros in our favour. A quiet correction before anyone asks is a very good day’s work."},
+  {"id":43,"quote":"This above all: to thine own self be true.","author":"William Shakespeare","work":"Hamlet · Act I","url":"https://www.gutenberg.org/cache/epub/1524/pg1524-images.html","message":"Would you be proud to sign your name on the bundle going out tonight? That’s a remarkably good final inspection."},
+  {"id":44,"quote":"Every difference of opinion is not a difference of principle.","author":"Thomas Jefferson","work":"First Inaugural Address · 1801","url":"https://avalon.law.yale.edu/19th_century/jefinau1.asp","message":"Two colleagues disagree over a batch of timber. Both want the customer to open it and smile. Start there."},
+  {"id":45,"quote":"I neither know nor think that I know.","author":"Socrates","work":"Plato · Apology","url":"https://www.gutenberg.org/cache/epub/1656/pg1656-images.html","message":"“I’ll check with the mill and call you back” can be the most reassuring answer a customer hears all day."},
+  {"id":46,"quote":"Perform without fail what you resolve.","author":"Benjamin Franklin","work":"Autobiography · Plan for Moral Perfection","url":"https://www.gutenberg.org/cache/epub/20203/pg20203-images.html","message":"If you promised an update by Friday, make the call on Friday. Even when the answer is still on its way."},
+  {"id":47,"quote":"If not true, say it not.","author":"Marcus Aurelius","work":"Meditations · Books VI and XII","url":"https://www.gutenberg.org/cache/epub/55317/pg55317-images.html","message":"A customer asking where the wood came from deserves an answer that can be traced all the way back."},
+  {"id":48,"quote":"Service comes before profit.","author":"Henry Ford","work":"My Life and Work · with Samuel Crowther","url":"https://www.gutenberg.org/cache/epub/7213/pg7213-images.html","message":"Sometimes the best advice a timber seller can give is “The smaller order will be enough for what you’re building.”"},
+  {"id":49,"quote":"Lost time is never found again.","author":"Benjamin Franklin","work":"The Way to Wealth · 1758","url":"https://www.gutenberg.org/cache/epub/43855/pg43855-images.html","message":"An early warning about a delayed truck can save a whole crew a morning of waiting in the cold."},
+  {"id":50,"quote":"Observe good faith and justice towards all nations.","author":"George Washington","work":"Farewell Address · 1796","url":"https://avalon.law.yale.edu/18th_century/washing.asp","message":"The care we take with an order should be the same whether it crosses an ocean or just the road outside the mill."},
+  {"id":51,"quote":"The division of labour is limited by the extent of the market.","author":"Adam Smith","work":"The Wealth of Nations · Book I, Chapter III","url":"https://www.gutenberg.org/files/3300/3300-h/3300-h.htm","message":"An order from across the ocean can make room for a specialist’s job in a small sawmill town. That’s the local side of global trade."},
+  {"id":52,"quote":"It is labour indeed that puts the difference of value on every thing.","author":"John Locke","work":"Second Treatise of Government · Of Property","url":"https://www.gutenberg.org/cache/epub/7370/pg7370-images.html","message":"Follow a log through drying, planing and joining. With each step, a little more of the value comes from someone’s skill."},
+  {"id":53,"quote":"There is no wealth but life.","author":"John Ruskin","work":"Unto This Last","url":"https://www.gutenberg.org/cache/epub/36541/pg36541-images.html","message":"One way to measure a mill’s contribution to a town is to count how many young people can build a future close to home."},
+  {"id":54,"quote":"There is as much dignity in tilling a field as in writing a poem.","author":"Booker T. Washington","work":"Up from Slavery","url":"https://www.gutenberg.org/cache/epub/2376/pg2376-images.html","message":"The hands that stack the boards and the hands that sign the contract have an equal place in our Christmas toast."},
+  {"id":55,"quote":"Mankind was my business.","author":"Charles Dickens","work":"A Christmas Carol","url":"https://www.gutenberg.org/cache/epub/46/pg46-images.html","message":"For the baker near the mill, an extra shift means another tray of warm rolls. Industry has a way of spilling into the morning life of a town."},
+  {"id":56,"quote":"The best means of benefiting the community is to place within its reach the ladders upon which the aspiring can rise.","author":"Andrew Carnegie","work":"The Gospel of Wealth · 1889","url":"https://media.carnegie.org/filer_public/ab/c9/abc9fb4b-dc86-4ce8-ae31-a983b9a326ed/ccny_essay_1889_thegospelofwealth.pdf#page=9","message":"A scholarship can be the first rung. Imagine a student from a timber town returning a few years later to design its next production line."},
+  {"id":57,"quote":"Happiness lies not in the mere possession of money. It lies in the joy of achievement, in the thrill of creative effort.","author":"Franklin D. Roosevelt","work":"First Inaugural Address · 1933","url":"https://avalon.law.yale.edu/20th_century/froos1.asp","message":"A panel leaves Comănești. A furniture maker turns it into a desk. A child sits down to write a first Christmas wish."},
+  {"id":58,"quote":"The art of associating together must grow and improve.","author":"Alexis de Tocqueville","work":"Democracy in America · Volume II","url":"https://www.gutenberg.org/cache/epub/816/pg816-images.html","message":"A technical school has eager students. A mill has experienced mentors. The first meeting between them can change the future of a town."},
+  {"id":59,"quote":"Each thing in its place is best.","author":"Henry Wadsworth Longfellow","work":"The Builders","url":"https://www.hwlongfellow.org/poems_poem.php?pid=118","message":"At HS Timber, even the sawdust has a destination. Pressed into pellets, it can help keep a home warm through December."},
+  {"id":60,"quote":"What profits not the swarm profits not the bee.","author":"Marcus Aurelius","work":"Meditations · Books VI and XII","url":"https://www.gutenberg.org/cache/epub/55317/pg55317-images.html","message":"A good year for a mill is sweeter when the local haulier, the repair shop and the people they employ can say the same."},
+  {"id":61,"quote":"None of us acting alone can achieve success.","author":"Nelson Mandela","work":"Inaugural Address · 1994","url":"https://www.gov.za/news/speeches/president-nelson-mandela-1994-presidential-inauguration-10-may-1994","message":"No single person at HS Timber can deliver a beam to Japan. It takes a forest of people to put one piece of wood in the right place."},
+  {"id":62,"quote":"Men learn while they teach.","author":"Seneca","work":"Moral Letters to Lucilius · Letter 7","url":"https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_7","message":"An apprentice asks why the boards are stacked that way. Halfway through the explanation, the supervisor thinks of a better way."},
+  {"id":63,"quote":"If I have seen further, it is by standing on the shoulders of giants.","author":"Isaac Newton","work":"Letter to Robert Hooke · modern spelling","url":"https://libguides.cam.ac.uk/copyright/students/usingotherpeopleswork","message":"If you can tell good timber by touch, spare a Christmas thought for the person who first put a board in your hands."},
+  {"id":64,"quote":"For we are made for co-operation, like feet, like hands, like eyelids.","author":"Marcus Aurelius","work":"Meditations · George Long translation","url":"https://classics.mit.edu/Antoninus/meditations.2.two.html","message":"Watch two people carry a long plank through a narrow doorway. A glance, a pause, a turn. A whole conversation without a word."},
+  {"id":65,"quote":"What do we live for, if it is not to make life less difficult to each other?","author":"George Eliot","work":"Middlemarch","url":"https://www.gutenberg.org/cache/epub/145/pg145-images.html","message":"A clear note for the next shift is a small kindness to someone you might never see. Leave them one worth finding."},
+  {"id":66,"quote":"Let us strive on to finish the work we are in.","author":"Abraham Lincoln","work":"Second Inaugural Address · 1865","url":"https://avalon.law.yale.edu/19th_century/lincoln2.asp","message":"The last bundle is packed. Someone stays to help a colleague finish the paperwork so they can both get home for Christmas."},
+  {"id":67,"quote":"The most manifest sign of wisdom is a continual cheerfulness.","author":"Michel de Montaigne","work":"Essays · Of the Education of Children","url":"https://www.gutenberg.org/cache/epub/3600/pg3600-images.html","message":"Every mill needs someone who can make the early shift laugh before the coffee has even brewed. You probably know their name."},
+  {"id":68,"quote":"No good thing is pleasant to possess, without friends to share it.","author":"Seneca","work":"Moral Letters to Lucilius · Letter 6","url":"https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_6","message":"When an idea works well at one HS Timber mill, the next joy is hearing how a colleague in another country made it even better."},
+  {"id":69,"quote":"United there is little we cannot do in a host of cooperative ventures.","author":"John F. Kennedy","work":"Inaugural Address · 1961","url":"https://www.archives.gov/milestone-documents/president-john-f-kennedys-inaugural-address","message":"A beam of glued timber is a fitting Christmas emblem for our team. Look closely and you can still see every individual layer."},
+  {"id":70,"quote":"It is not the critic who counts.","author":"Theodore Roosevelt","work":"Citizenship in a Republic · 1910","url":"https://en.wikisource.org/wiki/Citizenship_in_a_Republic","message":"Three words can turn a difficult afternoon at the mill around. “Let me help.”"},
+  {"id":71,"quote":"When we plant trees, we plant the seeds of peace and seeds of hope.","author":"Wangari Maathai","work":"UNEP · The Billion Tree Campaign","url":"https://digitallibrary.un.org/nanna/record/627874/files/Plant%2520for%2520the%2520Planet_%2520%2520The%2520Billion%2520Tree%2520Campaign.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=9","message":"Imagine returning to a hillside years from now and standing in the shade of a tree you once carried in one hand."},
+  {"id":72,"quote":"When we try to pick out anything by itself, we find it hitched to everything else in the universe.","author":"John Muir","work":"My First Summer in the Sierra","url":"https://www.gutenberg.org/cache/epub/32540/pg32540-images.html","message":"A wooden bridge over a forest stream has two jobs. It carries the load above and leaves space for the water below."},
+  {"id":73,"quote":"Heaven is under our feet as well as over our heads.","author":"Henry David Thoreau","work":"Walden","url":"https://www.gutenberg.org/cache/epub/205/pg205-images.html","message":"Next time you walk among firs, look down for a moment. A whole new forest may be starting between your boots."},
+  {"id":74,"quote":"Leave to the next generation the national honor unstained and the national resources unexhausted.","author":"Theodore Roosevelt","work":"Conservation as a National Duty · 1908","url":"https://voicesofdemocracy.umd.edu/theodore-roosevelt-conservation-as-a-national-duty-speech-text/","message":"A forest grows on a longer calendar than a company does. Some of our most important decisions will be judged by people still to be born."},
+  {"id":75,"quote":"Tongues in trees, books in the running brooks, sermons in stones, and good in everything.","author":"William Shakespeare","work":"As You Like It · Act II","url":"https://www.gutenberg.org/cache/epub/1523/pg1523-images.html","message":"A forester can read a dry summer in a narrow ring. Every board that reaches a mill carries a little local history."},
+  {"id":76,"quote":"In the woods, we return to reason and faith.","author":"Ralph Waldo Emerson","work":"Nature · Chapter I","url":"https://www.gutenberg.org/cache/epub/29433/pg29433-images.html","message":"If you spend your working days measuring timber, give yourself a winter walk among trees you have no intention of measuring."},
+  {"id":77,"quote":"We must think anew, and act anew.","author":"Abraham Lincoln","work":"Annual Message to Congress · 1862","url":"https://tile.loc.gov/storage-services/public/gdcmassbookdig/opinionsofabraha00linc_0/opinionsofabraha00linc_0.pdf#page=15","message":"Yesterday’s heap of shavings can become tonight’s heat. What else in a mill might be waiting for a second use?"},
+  {"id":78,"quote":"The face of the water, in time, became a wonderful book.","author":"Mark Twain","work":"Life on the Mississippi","url":"https://www.gutenberg.org/cache/epub/245/pg245-images.html","message":"Mark Twain learned to read a river. A timber grader learns to read a board. Each sees a story where most of us see lines."},
+  {"id":79,"quote":"Hope is the thing with feathers that perches in the soul.","author":"Emily Dickinson","work":"Poems · Hope","url":"https://www.gutenberg.org/files/12242/12242-h/12242-h.htm","message":"For every child who hangs a birdhouse made of leftover pine, may there be a very noisy spring."},
+  {"id":80,"quote":"Rejoice in our presence!","author":"Hans Christian Andersen","work":"The Fir Tree","url":"https://www.gutenberg.org/cache/epub/1597/pg1597-images.html","message":"In Andersen’s story, the fir is forever looking ahead. Let this little one remind you to enjoy the people sitting beside you tonight."},
+  {"id":81,"quote":"When a man does not know what harbour he is making for, no wind is the right wind.","author":"Seneca","work":"Moral Letters to Lucilius · Letter 71","url":"https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_71","message":"Before the first board leaves the mill, ask the builder what a perfect delivery would look like. The answer might surprise you."},
+  {"id":82,"quote":"Genius can only breathe freely in an atmosphere of freedom.","author":"John Stuart Mill","work":"On Liberty · Chapter III","url":"https://www.gutenberg.org/cache/epub/34901/pg34901-images.html","message":"Give a curious colleague a few spare boards and an afternoon to experiment. Leave room in January’s plans for what comes back."},
+  {"id":83,"quote":"With charity for all…","author":"Abraham Lincoln","work":"Second Inaugural Address · 1865","url":"https://avalon.law.yale.edu/19th_century/lincoln2.asp","message":"A driver who arrives late at the mill may be a long way from home. A hot coffee and a kind word travel well."},
+  {"id":84,"quote":"Where, after all, do universal human rights begin? In small places, close to home.","author":"Eleanor Roosevelt","work":"The Great Question · 1958","url":"https://ask.un.org/faq/323626","message":"At a mill, respect can start in a meeting where the newest person on the shift feels free to speak and everyone stops to listen."},
+  {"id":85,"quote":"Constant dropping wears away stones.","author":"Benjamin Franklin","work":"The Way to Wealth · 1758","url":"https://www.gutenberg.org/cache/epub/43855/pg43855-images.html","message":"Saving a sliver of wood on a single cut looks modest. Multiply it by a year of production and picture the stack of boards."},
+  {"id":86,"quote":"The mechanic, who wishes to do his work well, must first sharpen his tools.","author":"Confucius","work":"The Analects · James Legge translation","url":"https://www.gutenberg.org/cache/epub/3330/pg3330-images.html","message":"A craftsperson makes time to care for the tools. A good manager makes sure that time is in the schedule."},
+  {"id":87,"quote":"Everything has two handles.","author":"Epictetus","work":"The Enchiridion","url":"https://www.gutenberg.org/cache/epub/45109/pg45109-images.html","message":"A customer’s unusual request can look like a complication at first. Pick it up from the other side and it might be the start of a new product."},
+  {"id":88,"quote":"I think, therefore I am.","author":"René Descartes","work":"Discourse on the Method","url":"https://www.gutenberg.org/cache/epub/59/pg59-images.html","message":"A machine can calculate a thousand cutting patterns. It takes a person to wonder whether the customer might prefer a different length."},
+  {"id":89,"quote":"Why, sometimes I’ve believed as many as six impossible things before breakfast.","author":"Lewis Carroll","work":"Through the Looking-Glass · Chapter V","url":"https://www.gutenberg.org/cache/epub/12/pg12-images.html","message":"A Christmas tree with a hundred stories was one of ours. Which impossible idea will you bring to the mill in January?"},
+  {"id":90,"quote":"The journey of a thousand li commenced with a single step.","author":"Lao Tzu","work":"Tao Te Ching · Chapter 64","url":"https://www.gutenberg.org/cache/epub/216/pg216-images.html","message":"A new export market can start with one small parcel. Inside it, a piece of spruce and a handwritten note."},
+  {"id":91,"quote":"I will honour Christmas in my heart, and try to keep it all the year.","author":"Charles Dickens","work":"A Christmas Carol","url":"https://www.gutenberg.org/cache/epub/46/pg46-images.html","message":"Keep this little fir on your desk until July. When it catches your eye, send a Christmas-sized thank you on an ordinary Tuesday."},
+  {"id":92,"quote":"Giant leaps often start with small steps.","author":"Queen Elizabeth II","work":"Christmas Broadcast · 2019","url":"https://www.royal.uk/queen%E2%80%99s-christmas-broadcast-2019","message":"Your phone travelled just a few centimetres to find this message. A little closer can make a world of difference."},
+  {"id":93,"quote":"We’ll tak a cup o’ kindness yet.","author":"Robert Burns","work":"Auld Lang Syne","url":"https://poets.org/poem/auld-lang-syne","message":"Here’s to the people who were customers on the first invoice and friends by the hundredth. Merry Christmas."},
+  {"id":94,"quote":"It is to build a house with affection, even as if your beloved were to dwell in that house.","author":"Kahlil Gibran","work":"The Prophet · On Work","url":"https://www.gutenberg.org/cache/epub/58585/pg58585-images.html","message":"Picture a family hanging lights under a beam our colleagues helped make. Stay for the moment they switch them on."},
+  {"id":95,"quote":"Simplicity, simplicity, simplicity!","author":"Henry David Thoreau","work":"Walden","url":"https://www.gutenberg.org/cache/epub/205/pg205-images.html","message":"A scrap of pine, a length of string and a child with a paintbrush. Sometimes that’s the ornament everyone looks for first."},
+  {"id":96,"quote":"There is no charm equal to tenderness of heart.","author":"Jane Austen","work":"Emma","url":"https://www.gutenberg.org/cache/epub/158/pg158-images.html","message":"Someone in the workshop has spent December making gifts for other people. Imagine their face if they found a small parcel with their own name on it."},
+  {"id":97,"quote":"I have had my invitation to this world’s festival, and thus my life has been blessed.","author":"Rabindranath Tagore","work":"Gitanjali","url":"https://www.gutenberg.org/cache/epub/7164/pg7164-images.html","message":"From our mill towns to our city offices, let’s save a seat at the Christmas table for someone spending their first winter far from home."},
+  {"id":98,"quote":"To strive, to seek, to find, and not to yield.","author":"Alfred, Lord Tennyson","work":"Ulysses","url":"https://poets.org/poem/ulysses/print","message":"For everyone who spent this year perfecting a joint, a process or a partnership, may the new year bring the quiet pleasure of a perfect fit."},
+  {"id":99,"quote":"I am glad to learn in order that I may teach.","author":"Seneca","work":"Moral Letters to Lucilius · Letter 6","url":"https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_6","message":"If a child asks how this tiny tree can talk, pull up a chair. You might be spending Christmas with a future HS Timber engineer."},
+  {"id":100,"quote":"Build to-day, then, strong and sure.","author":"Henry Wadsworth Longfellow","work":"The Builders","url":"https://www.hwlongfellow.org/poems_poem.php?pid=118","message":"May the beams above you be strong, the table before you full and the people around it dear to you. Merry Christmas!"}
 ];
+const themes = ["Small beginnings","Around the world","The craft of building","Ideas in the mill","Keeping our word","A town and its mill","The people beside us","A forest for tomorrow","A new way to work","Christmas at home"];
 
-const key = 'hacks-of-life:oracol:v1';
-const quote = document.querySelector('#quote');
-const credit = document.querySelector('#credit');
-const source = document.querySelector('#source');
-const next = document.querySelector('#next');
-
-let seen = [];
-
-function showQuote() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (Array.isArray(saved)) seen = saved;
-  } catch {
-    // Keep the draw history in memory if browser storage is unavailable.
+// A small winter landscape drawn entirely on the device.
+function winter() {
+  const sky = document.getElementById('landscape');
+  sky.setAttribute('viewBox','-900 0 1800 320');
+  let seed = 12025;
+  const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const fix = n => +n.toFixed(1);
+  function star(x,y,r,c) {
+    return '<path transform="translate('+x+' '+y+') scale('+r+')" d="M0-1Q.1-.12.76 0Q.1.12 0 1Q-.1.12-.76 0Q-.1-.12 0-1" fill="'+c+'"/>';
   }
-  let choices = cards.filter(card => !seen.includes(card.id));
-  if (!choices.length) {
-    const previous = seen.at(-1);
-    seen = [];
-    choices = cards.filter(card => card.id !== previous);
+  function pine(scale) {
+    let path='M-1 0L0 -100L1 0Z';
+    for (let side of [-1,1]) {
+      for(let j=0;j<21;j++) {
+        const d=4+j*4.3+rand()*2, y=d-100, w=(.27*d+2)*(.66+rand()*.45)*scale;
+        const tip=side*w, dip=Math.min(9+d*.04,3+w*.82);
+        path+='M0 '+fix(y-5)+'Q'+fix(tip*.48)+' '+fix(y+dip*.7)+' '+fix(tip)+' '+fix(y+dip-1.6);
+        for(let i=0;i<5;i++) {
+          const t=1-i/5;
+          path+='L'+fix(tip*(t-.11))+' '+fix(y+dip*(t+.25)+1)+'l'+fix(-side*rand()*1.5)+' -1.7';
+        }
+        path+='L0 '+fix(y+6)+'Z';
+      }
+    }
+    return path;
   }
-  const card = choices[Math.floor(Math.random() * choices.length)];
-  seen.push(card.id);
-  quote.textContent = card.author ? '„' + card.text + '”' : card.text;
-  source.textContent = card.author || '';
-  if (card.source) source.href = card.source;
-  else source.removeAttribute('href');
-  credit.hidden = !card.author;
-  try {
-    localStorage.setItem(key, JSON.stringify(seen));
-  } catch {
-    // The next draw can still use the in-memory history.
+  let s='<defs><linearGradient id="night" x2="0" y2="1"><stop stop-color="#092d2e"/><stop offset=".43" stop-color="#1b504c"/><stop offset=".78" stop-color="#89aca0"/><stop offset="1" stop-color="#bed2bb"/></linearGradient><radialGradient id="mist"><stop stop-color="#ffe7a4" stop-opacity=".44"/><stop offset="1" stop-color="#ffe7a4" stop-opacity="0"/></radialGradient><radialGradient id="light"><stop stop-color="#fff5bf"/><stop offset="1" stop-color="#ffce71" stop-opacity="0"/></radialGradient>';
+  for (let j=0;j<4;j++) s+='<path id="pine'+j+'" d="'+pine(.68+.08*j)+'"/>';
+  s+='</defs><path fill="url(#night)" d="M-900 0H900V320H-900Z"/><ellipse cy="165" rx="211" ry="155" fill="url(#mist)"/>';
+  for(let i=0;i<260;i++) {
+    const x=fix(rand()*1300-650),y=fix(rand()*245);
+    if(Math.abs(x)<160 && y<59)continue;
+    s+='<circle cx="'+x+'" cy="'+y+'" r="'+fix(.55+rand()*1.4)+'" fill="#fff3d4" opacity="'+fix(.35+rand()*.6)+'"/>';
   }
-  return card.id;
-}
-
-const initialQuestion = showQuote();
-const tagNumber = new URLSearchParams(location.search).get("t");
-const historyEndpoint = "";
-
-if (historyEndpoint && /^[0-9]{1,6}$/.test(tagNumber ?? "")) {
-  fetch(historyEndpoint, {
-    method: "POST",
-    mode: "no-cors",
-    credentials: "omit",
-    keepalive: true,
-    body: new URLSearchParams({tag: tagNumber, question: String(initialQuestion)})
-  }).catch(() => {
-    // The oracle remains usable if the history endpoint is unreachable.
-  });
-}
-next.hidden = false;
-next.addEventListener('click', showQuote);
-
-let wasHidden = false;
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    wasHidden = true;
-  } else if (wasHidden) {
-    wasHidden = false;
-    showQuote();
+  for(const [x,y,r] of [[-139,89,6],[82,132,5],[178,66,8],[-95,146,4],[283,124,5],[-235,58,8],[-186,163,4],[44,85,3]]) s+=star(x,y,r,'#ffe3a3');
+  function ridge(y,pitch,color,minh,size,gap,phase) {
+    let path='M-910 326', trees='';
+    for(let x=-910;x<935;x+=gap) {
+      const edge=fix(y-Math.min(355,Math.abs(x))*pitch+7*Math.sin(x/54+phase)+3*Math.cos(x/27+phase));
+      const height=(minh+rand()*size)*(.55+Math.min(1,Math.abs(x)/220)*.66);
+      path+='L'+x+' '+edge;
+      trees+='<use href="#pine'+Math.floor(rand()*4)+'" transform="translate('+x+' '+(edge+5)+') scale('+fix(height)/100+')"/>';
+    }
+    return '<g fill="'+color+'"><path d="'+path+'V330H-910Z"/>'+trees+'</g>';
   }
-});
-window.addEventListener('pageshow', event => {
-  if (event.persisted && (wasHidden || document.hidden)) {
-    if (!document.hidden) {
-      wasHidden = false;
-      showQuote();
+  s+=ridge(224,.215,'#669487',8,23,5,1.3);
+  s+=ridge(249,.18,'#386d63',13,45,9,3.8);
+  s+=ridge(273,.135,'#194e48',18,73,14,2);
+  s+=ridge(307,.088,'#0d3a37',25,125,24,0);
+  s+='<path d="M-900 261 Q-386 220 -238 265T-50 274Q13 262 100 284T292 256T900 239V330H-900Z" fill="#8bad98" opacity=".65"/>';
+  s+='<path d="M-900 246Q-370 205 -196 280Q-153 301 -50 278Q8 266 93 284Q153 302 253 269T900 235V330H-900Z" fill="#082e2d"/>';
+  for (let side of [-1,1]) for(const [x,y,k] of [[334,288,2.1],[286,289,1.5],[215,297,1.06],[183,301,.72],[377,260,1.7],[435,269,2.3],[552,265,1.64]]) {
+    s+='<use href="#pine2" fill="#082e2d" transform="translate('+side*(x+fix(rand()*16))+' '+y+') scale('+(k*fix(.8+rand()*.3))+')"/>';
+  }
+  // The gift tree is hand-shaped, with pale tips and a string of lights.
+  s+='<path stroke="#082e2d" stroke-width="8" d="M0 119V282"/>';
+  let needles='',snow='';
+  for(let d=0;d<18;d++){
+    const y=95+d*8.15,w=4+d*3.6;
+    for(let side of [-1,1]){
+      const x=side*w*(.9+rand()*.14),top=fix(y-6),end=fix(y+11+w*.15+rand()*4);
+      let branch='M0 '+top+'Q'+fix(x*.52)+' '+end+' '+fix(x)+' '+fix(end-3);
+      for(let j=0;j<8;j++){
+        const f=j/8;
+        branch+='L'+fix(x*(1-f-.08))+' '+fix(end+rand()*6-f*5)+'l'+fix(-side*w*.018)+' -3';
+      }
+      needles+='<path fill="'+(d%3===0?'#103f36':'#0a332f')+'" d="'+branch+'L0 '+fix(y+12)+'Z"/>';
+      snow+='<path fill="none" stroke="#b3cbab" opacity=".65" stroke-width="1.25" d="M'+fix(x*.33)+' '+fix(y+6)+'Q'+fix(x*.7)+' '+end+' '+fix(x)+' '+fix(end-3)+'"/>';
     }
   }
-});
+  s+=needles+snow;
+  for(let row=0;row<5;row++) {
+    const w=10+row*10,y=125+row*26;
+    let wire='';
+    for(let j=0;j<=4+row*2;j++){
+      const a=j/(4+row*2),x=fix(w*(a*2-1)), cy=fix(y+Math.sin(a*Math.PI)*9+4*a);
+      wire+=(j?'L':'M')+x+' '+cy;
+      s+='<circle cx="'+x+'" cy="'+cy+'" r="7" fill="url(#light)" opacity=".6"/><circle cx="'+x+'" cy="'+cy+'" r="2" fill="#ffdf91"/>';
+    }
+    s+='<path d="'+wire+'" fill="none" stroke="#fdd886" stroke-width=".85"/>';
+  }
+  s+='<circle cy="83" r="37" fill="url(#light)" opacity=".55"/>'+star(0,83,21,'#fff0bb')+'<path d="M-9 74 9 92M-9 92 9 74" stroke="#fff1ba" stroke-width="1.6"/>';
+  sky.innerHTML=s;
+}
+
+const params = new URLSearchParams(location.search);
+const select = id => document.getElementById(id);
+const memoryKey = 'hs-timber:christmas:v1';
+let seen = [];
+let storageOK = true;
+const valid = new Set(cards.map(card=>card.id));
+
+function draw() {
+  if (storageOK) {
+    try {
+      const data = JSON.parse(localStorage.getItem(memoryKey) || '[]');
+      seen = Array.isArray(data) ? [...new Set(data.filter(id=>valid.has(id)))] : [];
+    } catch { storageOK = false; }
+  }
+  let remaining = cards.filter(card=>!seen.includes(card.id));
+  if (!remaining.length) {
+    const last = seen[seen.length-1];
+    remaining = cards.filter(card=>card.id!==last);
+    seen = [];
+  }
+  if(remaining.length>1) remaining=remaining.filter(c=>c.id!==Number(select("current").dataset.card));
+  const card = remaining[Math.floor(Math.random()*remaining.length)];
+  seen.push(card.id);
+  if (storageOK) {
+    try { localStorage.setItem(memoryKey, JSON.stringify(seen)); }
+    catch { storageOK = false; }
+  }
+  show(card);
+}
+
+function show(card) {
+  const words = select('words'), ref = select('reference');
+  words.textContent = '“'+card.quote+'”';
+  words.className = card.quote.length>77 ? 'long' : card.quote.length>45 ? 'medium' : '';
+  ref.firstElementChild.textContent = card.author;
+  ref.href = card.url;
+  ref.title = card.work;
+  ref.setAttribute('aria-label',card.author+' — '+card.work+' (opens in a new tab)');
+  select('note').textContent = card.message;
+  select('current').dataset.card = card.id;
+}
+
+function library() {
+  select('gift').hidden = true;
+  select('library').hidden = false;
+  document.title = '100 Christmas messages · HS Timber Group';
+  const theme = select('theme'), search=select('search'), list=select('list');
+  themes.forEach((name,i)=>theme.add(new Option(name,String(i))));
+  const fold = value=>value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  function add(host,tag,cls,value) {
+    const node=document.createElement(tag);
+    node.className=cls;
+    node.textContent=value;
+    host.append(node);
+    return node;
+  }
+  function filter() {
+    const term=fold(search.value.trim());
+    let last=-1, count=0;
+    list.replaceChildren();
+    for(const card of cards) {
+      const group=Math.floor((card.id-1)/10), num=String(card.id).padStart(3,'0');
+      if(theme.value!=='' && group!==Number(theme.value))continue;
+      if(!fold([num,card.author,card.quote,card.message,card.work].join(' ')).includes(term))continue;
+      if(last!==group) add(list,'h2','',themes[group]);
+      last=group;
+      const item=add(list,'article','','');
+      add(item,'span','count',num);
+      add(item,'blockquote','','“'+card.quote+'”');
+      const source=add(item,'a','source',card.author+' · '+card.work+' ↗');
+      source.href=card.url;
+      source.target='_blank';
+      source.rel='noopener noreferrer';
+      add(item,'p','',card.message);
+      const preview=add(item,'a','preview','View this card →');
+      preview.href='?card='+card.id;
+      preview.target='_blank';
+      preview.rel='noopener';
+      count++;
+    }
+    select('results').textContent=count ? count+' of '+cards.length : 'No matches';
+  }
+  theme.addEventListener('change',filter);
+  search.addEventListener('input',filter);
+  filter();
+}
+
+if(params.get('all')==='1') {
+  library();
+} else {
+  const preview=cards.find(card=>card.id===Number(params.get('card')));
+  const advance=()=>{
+    if(navigator.locks) navigator.locks.request(memoryKey,draw).catch(draw);
+    else draw();
+  };
+  if(preview)show(preview);
+  else advance();
+  select('next').addEventListener('click',()=>{
+    if(params.has('card')){
+      params.delete('card');
+      try {history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));} catch {}
+    }
+    advance();
+  });
+  // A phone can bring an existing tag tab to the foreground instead of loading it anew.
+  // Keep the current thought when the reader follows the source and comes back.
+  let hidden = false, sourceOpened = false;
+  select('reference').addEventListener('click',()=>{sourceOpened=true});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden) {hidden=true;return}
+    if(hidden && !sourceOpened && !params.has('card'))advance();
+    hidden=false;
+    sourceOpened=false;
+  });
+  winter();
+}
 </script>
 </body>
 </html>
