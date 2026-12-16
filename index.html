@@ -3,87 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#092f2e">
+<meta name="theme-color" content="#0b211b">
 <meta name="description" content="A Christmas gift for the people of HS Timber. A hundred quotations and stories about wood, ingenuity and friendship.">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23092f2e'/%3E%3Cpath d='M32 5 17 29h7L10 51h19v8h6v-8h19L40 29h7Z' fill='%23f4ce8d'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/hs-white.svg">
+<link rel="preload" as="image" href="assets/forest.webp">
 <title>A Christmas thought · HS Timber Group</title>
 <style>
-:root { color-scheme:dark; --ink:#082e2d; --white:#fff9eb; --gold:#f2d394; --text:#dceae3; --serif:Georgia,'Times New Roman',serif; font:100%/1.5 system-ui,-apple-system,sans-serif; }
+:root {
+  color-scheme:dark;
+  --white:#fffdf6;
+  --gold:#ffd59c;
+  --orange:#f08000;
+  --text:#f4f6ed;
+  --serif:Georgia,'Times New Roman',serif;
+  font:100%/1.5 system-ui,-apple-system,sans-serif;
+}
 * { box-sizing:border-box }
-body { margin:0; color:var(--white); background:#052423; background-image:radial-gradient(ellipse at 50% 20%,#23514b 0,transparent 70%); min-height:100svh; }
+body { margin:0; color:var(--white); background:#0b211b; min-height:100svh; isolation:isolate }
 a { color:var(--gold); text-underline-offset:.22em }
 :focus-visible { outline:2px solid #fff9eb; outline-offset:5px }
 button,input,select { font:inherit }
 [hidden] { display:none !important }
-#gift { min-height:100svh; display:grid; place-items:center; padding:24px; }
-.letter { position:relative; isolation:isolate; width:min(100%,36rem); overflow:hidden; text-align:center; background:var(--ink); border-radius:24px; box-shadow:0 24px 80px #00171465,0 0 0 1px #b1c9a638 }
-.sky { position:relative; height:clamp(170px,29svh,290px); overflow:hidden; background:linear-gradient(#0b3331,#43756d) }
-#landscape { display:block; position:absolute; width:100%; height:100%; inset:0 }
-.brand { font:600 .71rem/1.3 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.25em; color:var(--gold); margin:0; padding-left:.25em }
-header .brand { position:relative; padding-top:clamp(17px,3.2svh,32px); text-shadow:0 1px 5px #072620 }
-.verse { padding:0 clamp(22px,6.6vw,49px) clamp(24px,4.7svh,45px); position:relative; margin-top:-1px }
 h1,h2,p,blockquote { margin:0 }
-h1 { font:italic clamp(1.48rem,5.1vw,1.9rem)/1.2 var(--serif); color:var(--gold) }
-h1::before,h1::after { content:'✦'; font:normal .55em Georgia,serif; margin:0 .77em; vertical-align:16% }
-#words { margin-top:clamp(18px,3.6svh,34px); font:normal clamp(1.85rem,7.7vw,2.52rem)/1.14 var(--serif); text-wrap:balance; letter-spacing:-.018em; }
+.woodland { position:fixed; z-index:-1; inset:0; pointer-events:none; background:#0b211b }
+.woodland img { display:block; object-fit:cover; object-position:57% center; width:100%; height:100% }
+.woodland::after { position:absolute; inset:0; content:''; background:
+  radial-gradient(ellipse 75% 21% at 0 0,rgba(0,18,11,.74),transparent),
+  linear-gradient(180deg,rgba(4,22,13,.08) 8%,rgba(4,22,13,.12) 21%,rgba(4,23,17,.67) 38%,rgba(4,24,18,.84) 56%,rgba(4,23,18,.91) 83%,rgba(3,19,15,.76) 100%) }
+#gift { min-height:100svh; display:flex; flex-direction:column; padding:max(26px,env(safe-area-inset-top)) max(6.6vw,env(safe-area-inset-right)) max(32px,5.3svh,env(safe-area-inset-bottom)) max(6.6vw,env(safe-area-inset-left)) }
+.logo { display:block; width:clamp(84px,24vw,110px); height:auto; filter:drop-shadow(0 1px 5px #06120a80) }
+#gift header { flex:1 0 auto; padding-bottom:6svh }
+.verse { text-align:center; width:100%; max-width:32rem; margin-inline:auto; text-shadow:0 2px 9px #02171088 }
+.verse h1 { font:italic clamp(1.45rem,6.6vw,1.9rem)/1.2 var(--serif); color:var(--gold) }
+.verse h1::before,.verse h1::after { content:'✦'; font:normal .55em Georgia,serif; margin:0 .77em; vertical-align:16%; color:#ffb75a }
+#words { margin-top:clamp(18px,3.55svh,32px); font:normal clamp(1.85rem,8.65vw,2.52rem)/1.14 var(--serif); text-wrap:balance; letter-spacing:-.018em }
 #words.medium { font-size:clamp(1.65rem,6.75vw,2.15rem) }
 #words.long { font-size:clamp(1.39rem,5.95vw,1.95rem); line-height:1.2 }
-#reference { display:inline-flex; min-height:42px; align-items:center; justify-content:center; gap:6px; font-size:.91rem; font-weight:520; text-decoration:none; margin-top:6px }
+#reference { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:6px; font-size:1rem; font-weight:550; text-decoration:none; margin-top:6px }
 #reference:hover span { text-decoration:underline }
 #reference svg { width:.86em; height:.86em; flex:none }
-.divider { margin:clamp(6px,1.25svh,12px) auto clamp(13px,2.3svh,23px); display:flex; align-items:center; justify-content:center; gap:12px; color:var(--gold) }
-.divider:before,.divider:after { content:''; height:1px; width:46px; background:#eacb8c77 }
-#note { font-size:clamp(1rem,3.95vw,1.14rem); line-height:1.55; color:var(--text); text-wrap:pretty; max-width:26em; margin:auto }
-#next { display:inline-flex; align-items:center; justify-content:center; gap:11px; height:48px; font-size:.94rem; font-weight:550; padding:0 23px; margin-top:clamp(22px,4svh,37px); cursor:pointer; color:var(--gold); border-radius:30px; border:1px solid #dcbf84a3; background:transparent }
-#next svg { width:18px; height:18px }
-#next:hover,#next:active { background:var(--gold); color:#082e2d }
-@media (max-width:620px) {
-  #gift { padding:0; align-items:stretch }
-  .letter { border-radius:0; width:100%; box-shadow:none; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-start }
-  .sky { height:clamp(158px,34svh,81vw); flex:none }
-  .verse { margin-block:auto; padding-bottom:max(28px,env(safe-area-inset-bottom)); padding-top:1.3svh }
-  header .brand { padding-top:max(2.85svh,env(safe-area-inset-top)) }
-  #note { max-width:24em; font-size:clamp(1.02rem,4.35vw,1.18rem) }
-  #words:not(.medium):not(.long) { font-size:clamp(1.9rem,8.65vw,2.4rem) }
-  #reference {font-size:1rem}
-  #next { min-width:190px }
-  h1 { font-size:clamp(1.5rem,6.7vw,2rem) }
+.divider { margin:clamp(6px,1.25svh,12px) auto clamp(13px,2.3svh,23px); display:flex; align-items:center; justify-content:center; gap:12px; color:#ffb65c }
+.divider:before,.divider:after { content:''; height:1px; width:46px; background:#ffd59c80 }
+#note { font-size:clamp(1.02rem,4.35vw,1.15rem); line-height:1.55; color:var(--text); text-wrap:pretty; max-width:25em; margin:auto }
+#next { display:inline-flex; align-items:center; justify-content:center; gap:11px; height:48px; font-size:.94rem; font-weight:560; padding:0 23px; margin-top:clamp(22px,4svh,37px); cursor:pointer; color:var(--white); border-radius:30px; border:1px solid #fff4d8a6; background:#08231675 }
+#next svg { width:18px; height:18px; color:#ffb65c }
+#next:hover,#next:active { background:var(--white); color:#082e2d }
+#next:hover svg,#next:active svg { color:#b46000 }
+@media (min-width:800px) and (min-aspect-ratio:11/10) {
+  .woodland::after { background:linear-gradient(90deg,rgba(3,19,13,.92),rgba(4,21,15,.82) 33%,rgba(4,22,16,.22) 70%,rgba(2,15,12,.04)) }
+  #gift { padding:clamp(30px,6svh,72px) 7.5vw }
+  #gift header { flex:none; padding-bottom:32px }
+  .logo { width:clamp(98px,9vw,135px) }
+  .verse { width:clamp(370px,45vw,650px); max-width:none; margin:auto 0; text-align:left }
+  .verse h1::before { display:none }
+  #words { font-size:clamp(2.4rem,3.9vw,4rem) }
+  #words.medium { font-size:clamp(2.05rem,3.4vw,3.3rem) }
+  #words.long { font-size:clamp(1.75rem,2.8vw,2.8rem) }
+  #note { margin-inline:0; max-width:31em }
+  .divider { justify-content:flex-start }
 }
 @media (max-height:730px) {
-  .sky {height:clamp(130px,30svh,210px)}
-  .verse {padding-top:0; padding-bottom:18px}
-  #words {margin-top:16px}
-  .sky .brand {padding-top:2svh}
-  #words:not(.medium):not(.long) {font-size:1.9rem}
-  #reference {margin-top:2px}
-  #next {margin-top:19px}
-  #note {font-size:1rem; line-height:1.45}
-  .divider {margin-block:4px 12px}
+  #gift { padding-block:max(18px,env(safe-area-inset-top)) max(23px,env(safe-area-inset-bottom)) }
+  .logo { width:80px }
+  #words { margin-top:16px }
+  #reference { margin-top:2px }
+  #next { margin-top:19px }
+  #note { font-size:1rem; line-height:1.45 }
+  .divider { margin-block:4px 12px }
 }
 @media (max-width:355px),(max-height:590px) {
-  .sky {height:155px}
-  .sky .brand {font-size:.64rem; padding-top:9px}
-  .verse {padding-inline:18px}
-  h1 {font-size:1.3rem}
+  #gift { padding:15px 18px 22px }
+  .logo {width:72px}
+  .verse h1 {font-size:1.3rem}
   #words.long {font-size:1.26rem}
   #words.medium {font-size:1.45rem}
   #words:not(.medium):not(.long) {font-size:1.67rem}
   #note {font-size:.96rem}
   #reference {font-size:.92rem}
 }
+#library:not([hidden]) ~ .woodland::after {background:linear-gradient(160deg,#02150edb,#041e17cc)}
+#library .logo {width:94px;margin-bottom:32px}
 #library { width:min(100%,75rem); margin:auto; padding:clamp(24px,5vw,70px) clamp(18px,4vw,48px) 70px }
 #library h1 { font:normal clamp(2.1rem,5.3vw,4.1rem)/1.1 var(--serif); margin:18px 0; color:inherit; letter-spacing:-.03em; text-wrap:balance }
 #library h1:before,#library h1:after { display:none }
 #library p { color:var(--text); max-width:72ch }
-#library .brand { color:var(--gold) }
 .search { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:26px 0 30px }
-.search input,.search select { border:1px solid #89ac9570; background:#103733; border-radius:9px; color:inherit; min-width:0; padding:11px 15px; flex:1 1 16rem; width:100% }
+.search input,.search select { border:1px solid #89ac9570; background:#0f2c21; border-radius:9px; color:inherit; min-width:0; padding:11px 15px; flex:1 1 16rem; width:100% }
 input::placeholder { color:#bcd2c7 }
 #results { font-size:.9rem; color:var(--gold); min-width:7rem; text-align:center }
 #list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr)); gap:16px }
 #list h2 { grid-column:1/-1; font:italic 1.8rem var(--serif); margin:25px 0 4px; color:var(--gold) }
-#list article { min-width:0; padding:clamp(20px,3vw,34px); background:#103a37; border:1px solid #ced5ad2e; border-radius:18px; display:flex; flex-direction:column; gap:14px; break-inside:avoid }
+#list article { min-width:0; padding:clamp(20px,3vw,34px); background:#0f2c21ed; border:1px solid #ced5ad2e; border-radius:18px; display:flex; flex-direction:column; gap:14px; break-inside:avoid }
 #list blockquote { font:1.55rem/1.22 var(--serif); text-wrap:balance }
 #list .source { color:var(--gold); font-size:.88rem; text-decoration:none; margin-bottom:3px; align-self:flex-start }
 #list .source:hover {text-decoration:underline}
@@ -99,11 +110,7 @@ input::placeholder { color:#bcd2c7 }
 </head>
 <body>
 <main id="gift">
-<div class="letter">
-<header class="sky">
-<svg id="landscape" viewBox="0 0 800 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-<p class="brand">HS Timber Group</p>
-</header>
+<header><img class="logo" src="assets/hs-white.svg" width="150" height="123" alt="HS Timber Group"></header>
 <div class="verse">
 <h1>Merry Christmas</h1>
 <div id="current" aria-live="polite" aria-atomic="true">
@@ -115,10 +122,9 @@ input::placeholder { color:#bcd2c7 }
 <button type="button" id="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M2 6h3c5 0 9 12 14 12h3m-4-4 4 4-4 4M2 18h3c2 0 3-1 5-3.5M14 9.5C16 7 17 6 19 6h3m-4-4 4 4-4 4"/></svg>Another thought</button>
 <noscript>Please enable JavaScript to open your Christmas message.</noscript>
 </div>
-</div>
 </main>
 <main id="library" hidden>
-<p class="brand">HS Timber Group</p>
+<img class="logo" src="assets/hs-white.svg" width="150" height="123" alt="HS Timber Group">
 <h1>A hundred Christmas thoughts</h1>
 <p>Explore all 100 messages from the little Christmas tree. Each quotation or excerpt is followed by a story or reflection about the world of timber. Select the author to read the source.</p>
 <div class="search">
@@ -128,6 +134,11 @@ input::placeholder { color:#bcd2c7 }
 </div>
 <div id="list"></div>
 </main>
+<!-- Photography and logo: HS Timber Group, https://hs.at/en/
+     https://hs.at/en/responsibility/sustainability-report.html
+     https://hs.at/fileadmin/_processed_/e/b/csm_Foto_Company_1b328f4f3a.webp
+     https://hs.at/_assets/1229430d876e2ef775c8b757c2f4879d/Images/hs-logo-white.svg -->
+<div class="woodland" aria-hidden="true"><img src="assets/forest.webp" width="2000" height="1124" fetchpriority="high" alt=""></div>
 <script>
 const cards = [
   {"id":1,"quote":"Little strokes fell great oaks.","author":"Benjamin Franklin","work":"The Way to Wealth · 1758","url":"https://www.gutenberg.org/cache/epub/43855/pg43855-images.html","message":"This little tree was made one layer at a time. At HS Timber, that’s how trust grows too, one promise kept at a time."},
@@ -232,91 +243,6 @@ const cards = [
   {"id":100,"quote":"Build to-day, then, strong and sure.","author":"Henry Wadsworth Longfellow","work":"The Builders","url":"https://www.hwlongfellow.org/poems_poem.php?pid=118","message":"May the beams above you be strong, the table before you full and the people around it dear to you. Merry Christmas!"}
 ];
 const themes = ["Small beginnings","Around the world","The craft of building","Ideas in the mill","Keeping our word","A town and its mill","The people beside us","A forest for tomorrow","A new way to work","Christmas at home"];
-
-// A small winter landscape drawn entirely on the device.
-function winter() {
-  const sky = document.getElementById('landscape');
-  sky.setAttribute('viewBox','-900 0 1800 320');
-  let seed = 12025;
-  const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const fix = n => +n.toFixed(1);
-  function star(x,y,r,c) {
-    return '<path transform="translate('+x+' '+y+') scale('+r+')" d="M0-1Q.1-.12.76 0Q.1.12 0 1Q-.1.12-.76 0Q-.1-.12 0-1" fill="'+c+'"/>';
-  }
-  function pine(scale) {
-    let path='M-1 0L0 -100L1 0Z';
-    for (let side of [-1,1]) {
-      for(let j=0;j<21;j++) {
-        const d=4+j*4.3+rand()*2, y=d-100, w=(.27*d+2)*(.66+rand()*.45)*scale;
-        const tip=side*w, dip=Math.min(9+d*.04,3+w*.82);
-        path+='M0 '+fix(y-5)+'Q'+fix(tip*.48)+' '+fix(y+dip*.7)+' '+fix(tip)+' '+fix(y+dip-1.6);
-        for(let i=0;i<5;i++) {
-          const t=1-i/5;
-          path+='L'+fix(tip*(t-.11))+' '+fix(y+dip*(t+.25)+1)+'l'+fix(-side*rand()*1.5)+' -1.7';
-        }
-        path+='L0 '+fix(y+6)+'Z';
-      }
-    }
-    return path;
-  }
-  let s='<defs><linearGradient id="night" x2="0" y2="1"><stop stop-color="#092d2e"/><stop offset=".43" stop-color="#1b504c"/><stop offset=".78" stop-color="#89aca0"/><stop offset="1" stop-color="#bed2bb"/></linearGradient><radialGradient id="mist"><stop stop-color="#ffe7a4" stop-opacity=".44"/><stop offset="1" stop-color="#ffe7a4" stop-opacity="0"/></radialGradient><radialGradient id="light"><stop stop-color="#fff5bf"/><stop offset="1" stop-color="#ffce71" stop-opacity="0"/></radialGradient>';
-  for (let j=0;j<4;j++) s+='<path id="pine'+j+'" d="'+pine(.68+.08*j)+'"/>';
-  s+='</defs><path fill="url(#night)" d="M-900 0H900V320H-900Z"/><ellipse cy="165" rx="211" ry="155" fill="url(#mist)"/>';
-  for(let i=0;i<260;i++) {
-    const x=fix(rand()*1300-650),y=fix(rand()*245);
-    if(Math.abs(x)<160 && y<59)continue;
-    s+='<circle cx="'+x+'" cy="'+y+'" r="'+fix(.55+rand()*1.4)+'" fill="#fff3d4" opacity="'+fix(.35+rand()*.6)+'"/>';
-  }
-  for(const [x,y,r] of [[-139,89,6],[82,132,5],[178,66,8],[-95,146,4],[283,124,5],[-235,58,8],[-186,163,4],[44,85,3]]) s+=star(x,y,r,'#ffe3a3');
-  function ridge(y,pitch,color,minh,size,gap,phase) {
-    let path='M-910 326', trees='';
-    for(let x=-910;x<935;x+=gap) {
-      const edge=fix(y-Math.min(355,Math.abs(x))*pitch+7*Math.sin(x/54+phase)+3*Math.cos(x/27+phase));
-      const height=(minh+rand()*size)*(.55+Math.min(1,Math.abs(x)/220)*.66);
-      path+='L'+x+' '+edge;
-      trees+='<use href="#pine'+Math.floor(rand()*4)+'" transform="translate('+x+' '+(edge+5)+') scale('+fix(height)/100+')"/>';
-    }
-    return '<g fill="'+color+'"><path d="'+path+'V330H-910Z"/>'+trees+'</g>';
-  }
-  s+=ridge(224,.215,'#669487',8,23,5,1.3);
-  s+=ridge(249,.18,'#386d63',13,45,9,3.8);
-  s+=ridge(273,.135,'#194e48',18,73,14,2);
-  s+=ridge(307,.088,'#0d3a37',25,125,24,0);
-  s+='<path d="M-900 261 Q-386 220 -238 265T-50 274Q13 262 100 284T292 256T900 239V330H-900Z" fill="#8bad98" opacity=".65"/>';
-  s+='<path d="M-900 246Q-370 205 -196 280Q-153 301 -50 278Q8 266 93 284Q153 302 253 269T900 235V330H-900Z" fill="#082e2d"/>';
-  for (let side of [-1,1]) for(const [x,y,k] of [[334,288,2.1],[286,289,1.5],[215,297,1.06],[183,301,.72],[377,260,1.7],[435,269,2.3],[552,265,1.64]]) {
-    s+='<use href="#pine2" fill="#082e2d" transform="translate('+side*(x+fix(rand()*16))+' '+y+') scale('+(k*fix(.8+rand()*.3))+')"/>';
-  }
-  // The gift tree is hand-shaped, with pale tips and a string of lights.
-  s+='<path stroke="#082e2d" stroke-width="8" d="M0 119V282"/>';
-  let needles='',snow='';
-  for(let d=0;d<18;d++){
-    const y=95+d*8.15,w=4+d*3.6;
-    for(let side of [-1,1]){
-      const x=side*w*(.9+rand()*.14),top=fix(y-6),end=fix(y+11+w*.15+rand()*4);
-      let branch='M0 '+top+'Q'+fix(x*.52)+' '+end+' '+fix(x)+' '+fix(end-3);
-      for(let j=0;j<8;j++){
-        const f=j/8;
-        branch+='L'+fix(x*(1-f-.08))+' '+fix(end+rand()*6-f*5)+'l'+fix(-side*w*.018)+' -3';
-      }
-      needles+='<path fill="'+(d%3===0?'#103f36':'#0a332f')+'" d="'+branch+'L0 '+fix(y+12)+'Z"/>';
-      snow+='<path fill="none" stroke="#b3cbab" opacity=".65" stroke-width="1.25" d="M'+fix(x*.33)+' '+fix(y+6)+'Q'+fix(x*.7)+' '+end+' '+fix(x)+' '+fix(end-3)+'"/>';
-    }
-  }
-  s+=needles+snow;
-  for(let row=0;row<5;row++) {
-    const w=10+row*10,y=125+row*26;
-    let wire='';
-    for(let j=0;j<=4+row*2;j++){
-      const a=j/(4+row*2),x=fix(w*(a*2-1)), cy=fix(y+Math.sin(a*Math.PI)*9+4*a);
-      wire+=(j?'L':'M')+x+' '+cy;
-      s+='<circle cx="'+x+'" cy="'+cy+'" r="7" fill="url(#light)" opacity=".6"/><circle cx="'+x+'" cy="'+cy+'" r="2" fill="#ffdf91"/>';
-    }
-    s+='<path d="'+wire+'" fill="none" stroke="#fdd886" stroke-width=".85"/>';
-  }
-  s+='<circle cy="83" r="37" fill="url(#light)" opacity=".55"/>'+star(0,83,21,'#fff0bb')+'<path d="M-9 74 9 92M-9 92 9 74" stroke="#fff1ba" stroke-width="1.6"/>';
-  sky.innerHTML=s;
-}
 
 const params = new URLSearchParams(location.search);
 const select = id => document.getElementById(id);
@@ -432,7 +358,6 @@ if(params.get('all')==='1') {
     hidden=false;
     sourceOpened=false;
   });
-  winter();
 }
 </script>
 </body>
