@@ -38,6 +38,12 @@ h1,h2,p,blockquote { margin:0 }
 .verse h1 { font:italic clamp(1.45rem,6.6vw,1.9rem)/1.2 var(--serif); color:var(--gold) }
 .verse h1::before,.verse h1::after { content:'✦'; font:normal .55em Georgia,serif; margin:0 .77em; vertical-align:16%; color:#ffb75a }
 html[lang=de] #words,html[lang=de] #note {hyphens:auto;overflow-wrap:anywhere}
+#words,#note,#reference,#list article {overflow-wrap:anywhere;white-space:pre-line}
+#reference span {min-width:0}
+#reference {max-width:100%}
+#gift[hidden]:has(~#library[hidden]) ~ .woodland:before {content:"";position:absolute;inset:48% auto auto 48%;width:26px;height:26px;border-radius:50%;border:3px solid #fff9;border-top-color:#f08000;z-index:1;animation:rotate 1s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+#next:disabled {visibility:hidden}
 #words { margin-top:clamp(18px,3.55svh,32px); font:normal clamp(1.85rem,8.65vw,2.52rem)/1.14 var(--serif); text-wrap:balance; letter-spacing:-.018em }
 #words.medium { font-size:clamp(1.65rem,6.75vw,2.15rem) }
 #words.long { font-size:clamp(1.39rem,5.95vw,1.95rem); line-height:1.2 }
@@ -481,26 +487,61 @@ function library() {
   filter();
 }
 
-if(params.get('all')==='1') {
-  library();
-} else {
-  const preview=cards.find(card=>card.id===Number(params.get('card')));
-  const advance=(event)=>{
-    const render=()=>{draw();count(event)};
-    if(navigator.locks) navigator.locks.request(memoryKey,render).catch(render);
-    else render();
-  };
-  if(preview)show(preview);
-  else if(document.prerendering) document.addEventListener('prerenderingchange',()=>advance('open'),{once:true});
-  else advance('open');
-  select('next').addEventListener('click',()=>{
-    if(params.has('card')){
-      params.delete('card');
-      try {history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));} catch {}
-    }
-    advance('more');
-  });
+// Fetch only published overrides. The bundled 100 cards remain available offline.
+async function loadPublished() {
+  const key='hs-timber:published:v1:'+lang;
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),3000);
+  let rows;
+  try {
+    const response=await fetch('https://hs-timber-nfc-334.civil-peach-5289.chatgpt.site/api/cards?lang='+lang,{
+      cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal
+    });
+    if(!response.ok)throw Error('offline');
+    rows=await response.json();
+    if(!Array.isArray(rows))throw Error('bad data');
+    try{localStorage.setItem(key,JSON.stringify(rows))}catch{}
+  } catch {
+    try{rows=JSON.parse(localStorage.getItem(key))}catch{}
+  } finally {clearTimeout(timer)}
+  if(!Array.isArray(rows))return;
+  for(const entry of rows){
+    if(!entry||!valid.has(entry.id))continue;
+    const {id,quote,message,author,work,url}=entry;
+    if(![quote,message,author,work,url].every(v=>typeof v==='string' && v.trim()))continue;
+    try{if(new URL(url).protocol!=='https:')continue}catch{continue}
+    cards[id-1]={id,quote,message,author,work,url};
+  }
 }
+
+async function start(){
+  const all=params.get('all')==='1';
+  select('next').disabled=true;
+  if(all)select('gift').hidden=true;
+  await loadPublished();
+  select('next').disabled=false;
+  if(params.get('all')==='1') {
+    library();
+  } else {
+    const preview=cards.find(card=>card.id===Number(params.get('card')));
+    const advance=(event)=>{
+      const render=()=>{draw();count(event)};
+      if(navigator.locks) navigator.locks.request(memoryKey,render).catch(render);
+      else render();
+    };
+    if(preview)show(preview);
+    else if(document.prerendering) document.addEventListener('prerenderingchange',()=>advance('open'),{once:true});
+    else advance('open');
+    select('next').addEventListener('click',()=>{
+      if(params.has('card')){
+        params.delete('card');
+        try {history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));} catch {}
+      }
+      advance('more');
+    });
+  }
+}
+start();
 </script>
 </body>
 </html>
